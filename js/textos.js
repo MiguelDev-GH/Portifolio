@@ -67,25 +67,6 @@ if (!calm)
 // ---------- textos e idioma ----------
 const PT = {};
 $$('[data-i]').forEach((e) => (PT[e.dataset.i] = e.dataset.code || e.textContent));
-function rows() {
-  $('#rows').innerHTML = [
-    ['soft', 'software/'],
-    ['hard', 'hardware/'],
-  ]
-    .map(([k, n]) => {
-      const l = PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.kind === k);
-      return (
-        `<p>${n}</p>` +
-        l
-          .map(
-            ([p, i], j) =>
-              `<button id="row-${p.id}" data-p="${i}" aria-current="${i === cur}"><i>${j === l.length - 1 ? '└─' : '├─'}</i><span>${slug(i)}</span></button>`,
-          )
-          .join('')
-      );
-    })
-    .join('');
-}
 // a frase do início ocupa sempre a altura do idioma mais longo, para a foto e o nome não se moverem na troca
 function reserva() {
   const p = $('.intro p'),
@@ -114,10 +95,7 @@ function render() {
   $('#lang').setAttribute('aria-checked', !!L);
   $('#lang').setAttribute('aria-label', L ? 'English' : 'Inglês');
   $('#lang').title = L ? 'Mudar para português' : 'Switch to English';
-  rows();
-  termText();
-  measure();
-  window.indicaFaixa && indicaFaixa();
+  lista();
   $('#time').innerHTML = TIME.map(
     ([d, a, b, agora]) =>
       `<li${agora ? ' class="agora"' : ''}><time>${L ? d.replace(/^[a-z]+/, (m) => MONTH[m]) : d}</time><div>${tr(a)}<small>${tr(b)}</small></div></li>`,
@@ -128,7 +106,6 @@ function render() {
   ).join('');
   $$('.rv').forEach((u) => [...u.children].forEach((e, i) => e.style.setProperty('--n', i)));
   modeText();
-  fill(cur);
 }
 const light = () => document.documentElement.dataset.mode === 'light';
 function modeText() {
@@ -263,22 +240,7 @@ if (!calm) {
       }),
     { rootMargin: '0px 0px -12% 0px' },
   );
-  $$('.rv,.code').forEach((e) => {
-    if (e.id !== 'rows') ioR.observe(e);
-  });
-  const ioT = new IntersectionObserver(
-    ([e]) => {
-      seen = e.isIntersecting;
-      if (seen && !started) {
-        started = true;
-        pickP(0, true);
-        setTour(innerWidth > 700);
-      } else if (!seen) clearTimeout(tourT);
-      else if (touring) setTour(true);
-    },
-    { threshold: 0.15 },
-  );
-  ioT.observe($('#term'));
+  $$('.rv,.code').forEach((e) => ioR.observe(e));
 }
 function lang(n) {
   L = n;
@@ -305,7 +267,7 @@ function lines() {
   // linhas de texto traduzível que estão na tela agora
   const out = new Map();
   $$(
-    '[data-i],#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
+    '[data-i],#plist > h3,#plist .linha b,#plist .tag,#plist .frase,#plist .corpo,#time div,#kit h3,#kit p',
   ).forEach((el, n) => {
     if (menu.classList.contains('abre') && !el.closest('#menu')) return;
     if (el.closest('.rv:not(.seen)') || (el.closest('.rows') && el.matches('em'))) return;
@@ -351,7 +313,7 @@ function lines() {
 }
 // blocos que podem mudar de altura ou de lugar quando o texto muda: deslizam até a posição nova
 const BLOCOS =
-  'main h2.code,.big>p,#time li,#kit li,#term,#term .pane,#contato .wrap>*:not(h2),#contato>*:not(h2):not(.wrap)';
+  'main h2.code,.big>p,#time li,#kit li,#plist,#contato .wrap>*:not(h2),#contato>*:not(h2):not(.wrap)';
 function lugares() {
   const m = new Map();
   $$(BLOCOS).forEach((e, i) => m.set(i, { e, t: e.getBoundingClientRect().top }));

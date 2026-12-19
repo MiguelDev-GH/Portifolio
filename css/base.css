@@ -167,16 +167,11 @@ button {
 .swap
   :is(
     [data-i]:not(.go, .copy),
-    #treeh,
-    #arth,
-    #flowh,
-    #tree button span,
-    #dname,
-    #dlead,
-    #dfacts dt,
-    #dfacts dd,
-    #tour,
-    #msg,
+    #plist > h3,
+    #plist .linha b,
+    #plist .tag,
+    #plist .frase,
+    #plist .corpo,
     #time div,
     #kit h3,
     #kit p
