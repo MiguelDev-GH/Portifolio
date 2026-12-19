@@ -304,7 +304,11 @@ tarja.setAttribute('aria-hidden', 'true');
 document.body.append(tarja);
 function lines() {
   // linhas de texto traduzível que estão na tela agora
-  const out = new Map();
+  const out = new Map(),
+    palco = $('#assinar .palco'),
+    mov = palco && palco.style.transform;
+  // a assinatura pode estar no meio da subida: mede como se já estivesse no lugar, porque as tarjas dela sobem junto
+  if (mov) palco.style.transform = 'none';
   $$(
     '[data-i],#assinar .msg,#assinar .lbl,#assinar .feito .sig,#assinar .cnt,#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
   ).forEach((el, n) => {
@@ -348,9 +352,11 @@ function lines() {
         v: m,
         top,
         color: top && !fixo ? 'var(--ink)' : st.color,
+        palco: !!fixo,
       });
     });
   });
+  if (mov) palco.style.transform = mov;
   return out;
 }
 // blocos que podem mudar de altura ou de lugar quando o texto muda: deslizam até a posição nova
@@ -398,13 +404,16 @@ async function censor() {
   const to = L ? 0 : 1,
     ease = 'cubic-bezier(.7,0,.2,1)',
     nap = (ms) => new Promise((r) => setTimeout(r, ms)),
-    bars = new Map();
+    bars = new Map(),
+    todas = [];
   $('#lang').setAttribute('aria-checked', !!to);
+  // as tarjas da assinatura moram dentro dela, para pegar o mesmo desfoque, transparência e movimento
   const put = (k, o) => {
     const b = document.createElement('i');
-    b.style.cssText = `position:${o.top ? 'fixed' : 'absolute'};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;background:${o.color}`;
-    tarja.append(b);
+    b.style.cssText = `position:${o.top && !o.palco ? 'fixed' : 'absolute'};left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;background:${o.color};pointer-events:none;transform-origin:left`;
+    (o.palco ? $('#assinar .palco') : tarja).append(b);
     bars.set(k, b);
+    todas.push(b);
     return b;
   };
   const wait = (o) => Math.max(0, Math.min(1, o.v / innerHeight)) * 170;
@@ -424,7 +433,10 @@ async function censor() {
       [z, rolou] = trocaSuave(to, DESLIZA, CURVA);
     if (rolou)
       bars.forEach(
-        (b) => b.style.position === 'absolute' && (b.style.top = parseFloat(b.style.top) + rolou + 'px'),
+        (b) =>
+          b.parentNode === tarja &&
+          b.style.position === 'absolute' &&
+          (b.style.top = parseFloat(b.style.top) + rolou + 'px'),
       );
     bars.forEach((b, k) => {
       if (!z.has(k)) {
@@ -458,6 +470,7 @@ async function censor() {
     if (L !== to) lang(to);
     document.documentElement.classList.remove('swap');
     tarja.textContent = '';
+    todas.forEach((b) => b.remove());
     censoring = false;
   }
 }
