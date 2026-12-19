@@ -121,3 +121,9 @@
   font: 400 13px/1.4 var(--mono);
   color: var(--soft);
 }
+.assina .nota {
+  position: absolute;
+  inset: auto 20px clamp(28px, 6vh, 56px);
+  font: italic 400 15px/1.5 var(--text);
+  color: var(--dim);
+}

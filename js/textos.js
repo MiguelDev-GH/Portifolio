@@ -310,7 +310,7 @@ function lines() {
   // a assinatura pode estar no meio da subida: mede como se já estivesse no lugar, porque as tarjas dela sobem junto
   if (mov) palco.style.transform = 'none';
   $$(
-    '[data-i],#assinar .msg,#assinar .lbl,#assinar .feito .sig,#assinar .cnt,#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
+    '[data-i],#assinar .msg,#assinar .lbl,#assinar .feito .sig,#assinar .cnt,#assinar .nota,#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
   ).forEach((el, n) => {
     if (menu.classList.contains('abre') && !el.closest('#menu')) return;
     if (el.closest('.rv:not(.seen)') || (el.closest('.rows') && el.matches('em'))) return;

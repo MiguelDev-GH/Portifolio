@@ -10,6 +10,7 @@
     ja: ['Você já assinou esse portfólio', 'You already signed this portfolio'],
     erro: ['Tente de novo', 'Try again'],
     zero: ['Ainda sem assinaturas', 'No signatures yet'],
+    nota: ['Todo “assinado” daqui é um INCR ao Redis :)', 'Every “signed” here is an INCR to Redis :)'],
   };
   const guarda = {
     ler: (k) => {
@@ -29,7 +30,8 @@
   const sec = $('#assinar'),
     area = sec.querySelector('.area'),
     msg = sec.querySelector('.msg'),
-    cnt = sec.querySelector('.cnt');
+    cnt = sec.querySelector('.cnt'),
+    nota = sec.querySelector('.nota');
   let total = null,
     ocupado = false,
     aviso = null,
@@ -68,6 +70,7 @@
     area.setAttribute('aria-label', tr(feito ? TX.rotuloJa : TX.rotulo));
     area.setAttribute('aria-disabled', feito);
     cnt.textContent = total === null ? '' : texto(total);
+    nota.textContent = tr(TX.nota);
     if (aviso) msg.textContent = tr(TX[aviso]);
   }
 

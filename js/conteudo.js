@@ -397,7 +397,7 @@ const KIT = [
   ],
 ];
 const EN = {
-  btm: 'Terminal Mode',
+  btm: 'Terminal',
   n0: 'Home',
   n1: 'Projects',
   n2: 'About',

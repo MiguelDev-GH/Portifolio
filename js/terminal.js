@@ -548,7 +548,7 @@
   function textos() {
     prompt();
     inp.setAttribute('aria-label', t('Digite um comando', 'Type a command'));
-    btm.setAttribute('aria-label', t('Modo Terminal', 'Terminal Mode'));
+    btm.setAttribute('aria-label', 'Terminal');
     ata.innerHTML = [
       'help',
       'ls',
