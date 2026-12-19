@@ -14,7 +14,7 @@ Abra a pasta em um servidor local:
 python3 -m http.server 8000
 ```
 
-Depois acesse http://localhost:8000. Abrir o `index.html` com dois cliques não basta: o navegador bloqueia a leitura das cores, e a troca de tema falha.
+Depois acesse http://localhost:8000. Com dois cliques no `index.html` o site também abre, mas a troca de tema perde a animação das cores.
 
 ## Onde mexer
 
