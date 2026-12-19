@@ -8,7 +8,11 @@ Tudo precisa ser grátis e sem login.
 ## Objetivos
 - Na seção Contato, logo abaixo dos links do GitHub e do LinkedIn, aparece uma linha com o total e um botão:
   `142 pessoas assinaram este portfólio  [ Assinar ]`
-- Ao clicar, o total sobe e o botão vira `Assinado ✓`, desativado. Ele continua assim nas próximas visitas do mesmo navegador.
+- Ao clicar, o total sobe e o botão vira `Assinado ✓`. Ele continua assim nas próximas visitas do mesmo navegador.
+- Mensagens aparecem numa linha própria **acima do botão, fora dele**. O texto do botão nunca muda para mostrar erro.
+  - **Erro, em vermelho:** "Tente de novo" / "Try again".
+  - **Já assinou, em branco:** "Você já assinou esse portfólio" / "You already signed this portfolio". Aparece quando a pessoa clica no botão que já está `Assinado ✓`, e também quando a API responde que o código dela já existia.
+  - No modo claro, o branco ficaria invisível no fundo claro, então a mensagem usa a cor do texto (`var(--ink)`): branca no escuro e preta no claro. O vermelho tem um tom para cada modo, legível nos dois.
 - Textos em português e inglês, trocando junto com o resto da página:
   - "1 pessoa assinou este portfólio" / "N pessoas assinaram este portfólio"
   - "1 person signed this portfolio" / "N people signed this portfolio"
@@ -17,7 +21,7 @@ Tudo precisa ser grátis e sem login.
 - Modo terminal: `assinar` (atalho `sign`) assina e responde com o total; `assinaturas` (atalho `signatures`) mostra o total. Os dois entram no `help`, na seção de atalhos.
 - Uma assinatura por pessoa, com trava básica:
   - **No navegador:** `localStorage` guarda que a pessoa assinou.
-  - **Na API:** guarda por 24 horas um código feito do IP junto com o `User-Agent`. Se o código ainda existir, o clique não soma de novo, mas a resposta diz que a pessoa já assinou e o botão vira `Assinado ✓` do mesmo jeito.
+  - **Na API:** guarda por 24 horas um código feito do IP junto com o `User-Agent`. Se o código ainda existir, o clique não soma de novo. A resposta diz que a pessoa já assinou, o botão vira `Assinado ✓` e aparece a mensagem "Você já assinou esse portfólio".
 - Limite de pedidos: no máximo 10 assinaturas por minuto por código. Acima disso, a API responde `429`.
 
 ## Fora do escopo
@@ -74,9 +78,14 @@ CORS: só aceita as origens `https://migueldev-gh.github.io`, `http://localhost:
 ### Site
 - O endereço da API fica numa constante no início do arquivo novo (`js/assinar.js`).
 - Ao carregar a página: se houver `assinou` no `localStorage`, o botão já começa como `Assinado ✓`. Em seguida o site faz `GET /total`. Se der certo, mostra a linha; se falhar, ela continua escondida.
-- Ao clicar: desativa o botão e faz `POST /assinar`.
-  - Resposta `200`, com `novo` verdadeiro ou falso: grava `assinou`, mostra o total que veio e o botão vira `Assinado ✓`.
-  - Resposta `429` ou erro: o botão volta a ficar ativo, e uma mensagem curta "Tente de novo" / "Try again" aparece por alguns segundos, no mesmo lugar e estilo do aviso "copiado" do e-mail.
+- O botão `Assinado ✓` continua clicável (`aria-disabled="true"`, não `disabled`), para poder mostrar a mensagem de quem já assinou.
+- Ao clicar em `Assinar`: o botão fica ocupado (ignora novos cliques) e o site faz `POST /assinar`.
+  - **Resposta `200` com `novo: true`:** grava `assinou`, mostra o total que veio e o botão vira `Assinado ✓`.
+  - **Resposta `200` com `novo: false`:** faz o mesmo e ainda mostra, em branco, "Você já assinou esse portfólio".
+  - **Resposta `429` ou erro:** o botão volta a ser `Assinar` e aparece, em vermelho, "Tente de novo".
+- Ao clicar em `Assinado ✓`: nenhum pedido à API. Só aparece a mensagem em branco.
+- As mensagens ficam na linha acima do botão, com `role="status"`, e somem depois de alguns segundos. Essa linha tem altura reservada, para o botão não pular quando uma mensagem aparece ou some.
+- No terminal, `assinar` de quem já assinou responde "Você já assinou esse portfólio", e um erro responde em vermelho.
 - Quando o idioma muda, a linha é traduzida junto com o resto (`render()` em `js/textos.js`), e entra na lista de linhas cobertas pelas tarjas da troca de idioma.
 - O total usa `aria-live="polite"` para leitores de tela.
 - O visual segue a seção Contato: o texto em `var(--soft)` e a fonte de interface, como os links `.net`, e o botão no mesmo estilo dos botões da página.
@@ -104,6 +113,6 @@ O README ganha uma seção curta explicando a pasta `api/`, os segredos e como p
 - No terminal, se a API estiver fora do ar, os comandos respondem "Não consegui falar com o servidor agora" / "Couldn't reach the server right now".
 - `api/` tem um `package.json` só com `wrangler` como dependência de desenvolvimento, e um `wrangler.toml` com o nome `assinaturas`.
 - Nomes de arquivos, classes e funções, seguindo o estilo em português do projeto.
-- O texto exato da mensagem de erro e a duração do aviso.
+- Quanto tempo as mensagens ficam na tela, e o tom exato do vermelho em cada modo (com contraste AA no fundo).
 - Os detalhes de animação do botão, respeitando `prefers-reduced-motion` (via `calm`).
 - Se as chamadas ao Upstash vão uma por vez ou agrupadas no `/pipeline`, desde que o fluxo acima continue correto.
