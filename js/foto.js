@@ -1,6 +1,6 @@
-// ---------- retrato em ASCII colorido: sério; com o mouse em cima, clique ou toque, fala por um instante e volta ----------
+// ---------- retrato em ASCII colorido: sério; fala enquanto o mouse está em cima, ou por um instante após toque ou tecla ----------
 // Cada ação mostra uma das duas fotos falando; a próxima ação mostra a outra.
-// Ajustes rápidos: largura da letra (px) e tempos (ms): quanto a foto fica, espalhamento e embaralho da troca.
+// Ajustes rápidos: largura da letra (px) e tempos (ms): quanto a foto fica após toque ou tecla, espalhamento e embaralho da troca.
 const FOTO = { letra: 3.2, fica: 2000, espalha: 260, embaralha: 140 };
 {
   const bt = $('#eu'),
@@ -203,11 +203,15 @@ const FOTO = { letra: 3.2, fica: 2000, espalha: 260, embaralha: 140 };
     agenda = 1;
     ms ? setTimeout(() => requestAnimationFrame(quadro), ms) : requestAnimationFrame(quadro);
   }
-  function fala() {
-    if (falando || !vivo) return; // termina a foto atual antes de mostrar a outra
+  function fala(fixo) {
+    if (!vivo) return;
+    if (falando) {
+      if (fixo) ate = Infinity; // o mouse chegou durante uma fala com tempo: segue até ele sair
+      return; // termina a foto atual antes de mostrar a outra
+    }
     const agora = performance.now();
     falando = true;
-    ate = agora + FOTO.fica;
+    ate = fixo ? Infinity : agora + FOTO.fica;
     muda(agora, vez, -0.15, -0.45); // a troca nasce perto da boca
     vez = 3 - vez;
     depois(0);
@@ -217,8 +221,10 @@ const FOTO = { letra: 3.2, fica: 2000, espalha: 260, embaralha: 140 };
     muda(performance.now(), 0);
     depois(0);
   }
-  bt.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && fala());
-  bt.addEventListener('click', fala);
+  // mouse: fala enquanto está em cima; toque e teclado: fala por FOTO.fica
+  bt.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && fala(true));
+  bt.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && falando && ate === Infinity && para());
+  bt.addEventListener('click', (e) => e.pointerType !== 'mouse' && fala(false));
   addEventListener('mode', () => {
     if (!vivo) return;
     muda(performance.now(), foto);
