@@ -22,7 +22,7 @@
   gap: clamp(14px, 3svh, 30px);
 }
 #eu {
-  --f: clamp(150px, 36svh, 360px);
+  --f: clamp(160px, 41svh, 440px);
   position: relative;
   flex: none;
   width: var(--f);
@@ -48,7 +48,7 @@
 .hero h1 {
   align-self: stretch;
   text-align: center;
-  font: 400 min(12.4vw, 23svh, 180px)/0.9 var(--show);
+  font: 400 min(12.4vw, 22svh, 180px)/0.9 var(--show);
 }
 .hero h1 span {
   display: block;
@@ -104,7 +104,7 @@
     gap: clamp(20px, 4.5svh, 44px);
   }
   #eu {
-    --f: min(66vw, 35svh);
+    --f: min(76vw, 39svh);
   }
   .hero h1 {
     --w: min(74vw, 46svh);
