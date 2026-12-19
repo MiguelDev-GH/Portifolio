@@ -111,6 +111,93 @@ window.fazAscii = (cv, qual) => {
       box(80 + k, 118, 42, 44, 0.5);
       box(134 + k * 0.4, 118, 40 - k * 0.4, 44, 0.75);
     },
+    webfvm(t) {
+      // janela do navegador com um desktop Linux dentro
+      box(10, 22, 180, 156, 0.85);
+      box(16, 44, 168, 128, 0.18);
+      for (let i = 0; i < 3; i++) disc(24 + i * 13, 33, 4, 0.1);
+      box(64, 29, 110, 8, 0.45);
+      box(16, 160, 168, 12, 0.6);
+      const k = Math.sin(t * 0.9) * 8;
+      box(32 + k, 58, 70, 48, 0.75);
+      box(32 + k, 58, 70, 9, 1);
+      box(96 - k, 92, 74, 54, 0.5);
+      box(96 - k, 92, 74, 9, 0.9);
+      if (Math.floor(t * 2) % 2) box(108 - k, 112, 4, 14, 1);
+    },
+    weblang(t) {
+      // </> e um cursor piscando
+      path([[70, 58], [28, 100], [70, 142]], 16, 0.95);
+      path([[130, 58], [172, 100], [130, 142]], 16, 0.95);
+      path([[112, 44], [88, 156]], 14, 0.6);
+      if (Math.floor(t * 1.8) % 2) box(94, 168, 12, 6, 1);
+    },
+    kreatorjs(t) {
+      // paleta de componentes e um bloco sendo arrastado para a tela
+      box(14, 20, 46, 160, 0.3);
+      for (let i = 0; i < 4; i++) box(22, 30 + i * 36, 30, 26, 0.65);
+      box(70, 20, 116, 160, 0.16);
+      box(80, 32, 96, 26, 0.5);
+      box(80, 140, 60, 28, 0.5);
+      const k = (Math.sin(t * 1.1) * 0.5 + 0.5),
+        X = 22 + (96 - 22) * k,
+        Y = 66 + (84 - 66) * k;
+      box(X, Y, 30 + k * 50, 26 + k * 18, 1);
+      path([[X + 20 + k * 40, Y + 18 + k * 14], [X + 30 + k * 40, Y + 36 + k * 14]], 5, 0.05);
+    },
+    'react-generator'(t) {
+      // átomo girando: três órbitas em volta de um núcleo
+      for (let i = 0; i < 3; i++) {
+        g(0.8, 'strokeStyle');
+        c.lineWidth = 6;
+        c.beginPath();
+        c.ellipse(100, 100, 84, 30, t * 0.5 + (i * Math.PI) / 3, 0, TAU);
+        c.stroke();
+        const a = t * 1.6 + i * 2.1,
+          r = t * 0.5 + (i * Math.PI) / 3;
+        disc(100 + Math.cos(a) * 84 * Math.cos(r) - Math.sin(a) * 30 * Math.sin(r), 100 + Math.cos(a) * 84 * Math.sin(r) + Math.sin(a) * 30 * Math.cos(r), 8, 1);
+      }
+      disc(100, 100, 16, 1);
+    },
+    'code-analyser'(t) {
+      // árvore do código, com um pulso descendo pelos galhos
+      const N = [
+          [100, 30],
+          [52, 92],
+          [148, 92],
+          [28, 160],
+          [76, 160],
+          [124, 160],
+          [172, 160],
+        ],
+        E = [
+          [0, 1],
+          [0, 2],
+          [1, 3],
+          [1, 4],
+          [2, 5],
+          [2, 6],
+        ];
+      E.forEach(([a, b]) => path([N[a], N[b]], 5, 0.45));
+      const k = (t * 0.7) % 1,
+        nivel = (i) => (i ? (i < 3 ? 1 : 2) : 0);
+      N.forEach(([X, Y], i) => disc(X, Y, 14, Math.abs(nivel(i) / 2 - k) < 0.2 ? 1 : 0.55));
+    },
+    vivid(t) {
+      // conversa: um balão de cada lado e três pontinhos digitando
+      box(16, 30, 112, 50, 0.55);
+      path([[34, 80], [28, 96], [52, 80]], 6, 0.55);
+      box(72, 102, 112, 50, 0.9);
+      path([[166, 152], [172, 168], [148, 152]], 6, 0.9);
+      for (let i = 0; i < 3; i++) disc(108 + i * 20, 127, 6, Math.floor(t * 3) % 3 === i ? 0.05 : 0.45);
+      g(0.95);
+      c.beginPath();
+      const hx = 52, hy = 58;
+      c.moveTo(hx, hy + 10);
+      c.bezierCurveTo(hx - 22, hy - 4, hx - 8, hy - 22, hx, hy - 8);
+      c.bezierCurveTo(hx + 8, hy - 22, hx + 22, hy - 4, hx, hy + 10);
+      c.fill();
+    },
     robo(t) {
       const d = (t * 46) % 40,
         b = Math.sin(t * 9) * 0.6;
