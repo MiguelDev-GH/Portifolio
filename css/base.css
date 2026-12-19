@@ -183,3 +183,68 @@ button {
   ) {
   clip-path: inset(100%);
 }
+/* barra de rolagem: sem fundo, só o polegar arredondado e as setinhas soltas */
+:root {
+  --rola: #3a3a3a;
+  --rola-h: #6a6a6a;
+  --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 7.5l3-3 3 3' fill='none' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sd: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M7.5 3l-3 3 3 3' fill='none' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 3l3 3-3 3' fill='none' stroke='%238a8a8a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-mode='light'] {
+  --rola: #cfcfcf;
+  --rola-h: #9a9a9a;
+}
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--rola) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rola) padding-box;
+  border: 3px solid transparent;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--rola-h);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 12px;
+  height: 14px;
+  background: transparent no-repeat center / 12px 12px;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: var(--su);
+}
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: var(--sd);
+}
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  width: 14px;
+  height: 12px;
+  background-image: var(--sl);
+}
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+  width: 14px;
+  height: 12px;
+  background-image: var(--sr);
+}
+::-webkit-scrollbar-button:single-button:hover {
+  opacity: 0.7;
+}

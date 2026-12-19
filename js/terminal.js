@@ -543,7 +543,19 @@
     ]
       .map((c) => bt(c, c.replace('~/', ''), c === 'exit' ? 'fixo' : ''))
       .join('');
+    barra();
   }
+  // barrinha dos atalhos: só aparece quando eles não cabem na largura
+  function barra() {
+    const m = ata.scrollWidth - ata.clientWidth,
+      pe = ata.parentNode;
+    pe.classList.toggle('rola', m > 4);
+    pe.style.setProperty('--p', m > 0 ? Math.min(1, Math.max(0, ata.scrollLeft / m)) : 0);
+    pe.style.setProperty('--t', (ata.clientWidth / ata.scrollWidth) * 100 + '%');
+  }
+  ata.addEventListener('scroll', barra, { passive: true });
+  new ResizeObserver(barra).observe(ata);
+  document.fonts.ready.then(barra);
   textos();
   $('#lang').addEventListener('click', () => setTimeout(textos, 700));
   tm.addEventListener('click', (e) => {
@@ -669,7 +681,8 @@
       rec.fala();
       return;
     }
-    // o mascote nasce do botão, pula até a borda direita e volta correndo, puxando o terminal por cima do site
+    // o mascote nasce do botão, pula até a borda direita e volta flutuando, sem pernas, puxando o terminal por cima do site;
+    // as pernas só saem quando ele pousa no terminal
     const alvo = rec.m.getBoundingClientRect(),
       lw = alvo.width,
       v = document.createElement('div');
@@ -677,6 +690,7 @@
     v.innerHTML = MASC;
     const m = v.firstChild,
       bo = document.createElement('div');
+    m.classList.add('voa');
     bo.id = 'borda';
     bo.setAttribute('aria-hidden', 'true');
     document.body.append(bo, v);
@@ -711,13 +725,12 @@
         } else if (a < T1 + T2) {
           const k = (a - T1) / T2,
             z = k * k * (3 - 2 * k);
-          m.classList.add('corre');
           x = xd + (alvo.left - xd) * z;
           y = chao;
           bx = (x + lw * 0.97) * (1 - Math.max(0, z - 0.86) / 0.14);
         } else {
           const k = Math.min(1, (a - T1 - T2) / T3);
-          m.classList.remove('corre');
+          m.classList.remove('voa'); // pousa: as pernas saem do corpo
           x = alvo.left;
           y = chao + (alvo.top - chao) * es(k) - Math.sin(k * Math.PI) * 50;
           bx = 0;
