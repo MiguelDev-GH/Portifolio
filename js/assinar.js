@@ -115,6 +115,23 @@
     }
   }
 
+  // ao chegar perto do fim, a assinatura surge: sai do desfoque, ganha opacidade e sobe até o lugar, junto com a rolagem
+  const palco = sec.querySelector('.palco');
+  let pedido = 0;
+  function surge() {
+    pedido = 0;
+    if (sec.hidden || calm) return;
+    const topo = sec.getBoundingClientRect().top,
+      v = Math.max(0, Math.min(1, (innerHeight - topo) / (innerHeight * 0.85))),
+      p = v * v * (3 - 2 * v);
+    palco.style.opacity = p;
+    palco.style.transform = p < 1 ? `translateY(${(1 - p) * 56}px) scale(${0.94 + 0.06 * p})` : '';
+    palco.style.filter = p < 1 ? `blur(${(1 - p) * 10}px)` : '';
+  }
+  const agenda = () => pedido || (pedido = requestAnimationFrame(surge));
+  addEventListener('scroll', agenda, { passive: true });
+  addEventListener('resize', agenda);
+
   area.addEventListener('click', assinar);
   window.assina = { assinar, total: lerTotal, texto };
   window.assinaTexto = pinta;
@@ -122,6 +139,8 @@
   if (guarda.ler('assinou')) assinado(false);
   pinta();
   lerTotal().then((n) => {
-    if (n !== null) sec.hidden = false;
+    if (n === null) return;
+    sec.hidden = false;
+    surge();
   });
 }
