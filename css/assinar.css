@@ -14,6 +14,8 @@
   gap: 14px;
   padding: 20px;
   text-align: center;
+  -webkit-mask-image: linear-gradient(transparent var(--corte, -200px), #000 calc(var(--corte, -200px) + 140px));
+  mask-image: linear-gradient(transparent var(--corte, -200px), #000 calc(var(--corte, -200px) + 140px));
 }
 .assina .msg {
   min-height: 1.5em;

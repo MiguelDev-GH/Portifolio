@@ -120,9 +120,12 @@
   let pedido = 0;
   function surge() {
     pedido = 0;
-    if (sec.hidden || calm) return;
-    const topo = sec.getBoundingClientRect().top,
-      v = Math.max(0, Math.min(1, (innerHeight - topo) / (innerHeight * 0.85))),
+    if (sec.hidden) return;
+    const topo = sec.getBoundingClientRect().top;
+    // onde Contato termina, a assinatura vai do transparente à cor normal, em vez de ser cortada reto
+    palco.style.setProperty('--corte', Math.max(topo, -200) + 'px');
+    if (calm) return;
+    const v = Math.max(0, Math.min(1, (innerHeight - topo) / (innerHeight * 0.85))),
       p = v * v * (3 - 2 * v);
     palco.style.opacity = p;
     palco.style.transform = p < 1 ? `translateY(${(1 - p) * 56}px) scale(${0.94 + 0.06 * p})` : '';
