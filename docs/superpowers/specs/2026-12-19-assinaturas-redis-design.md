@@ -6,22 +6,32 @@ Quem visita o site pode apertar um botão para "assinar o portfólio", ou seja, 
 Tudo precisa ser grátis e sem login.
 
 ## Objetivos
-- Na seção Contato, logo abaixo dos links do GitHub e do LinkedIn, aparece uma linha com o total e um botão:
-  `142 pessoas assinaram este portfólio  [ Assinar ]`
-- Ao clicar, o total sobe e o botão vira `Assinado ✓`. Ele continua assim nas próximas visitas do mesmo navegador.
+- Uma seção nova no fim do site, depois de Contato e de tudo o mais, com a mesma altura da seção de início (`100svh`, mínimo 560px). No meio dela fica só a área de assinatura, sem título:
+  ```
+           Você já assinou esse portfólio       ← linha de mensagem
+                   ( Assinar )                  ← pílula com borda fina
+      142 pessoas assinaram este portfólio
+  ```
+- **Parece estar no fundo do site.** O conteúdo da seção fica fixo na tela, e a seção funciona como uma janela: conforme a pessoa desce, Contato sobe e vai revelando a assinatura por baixo, que não se move. O relevo do fundo continua aparecendo atrás. Técnica: a seção tem `clip-path: inset(0)` e o conteúdo dentro dela tem `position: fixed`.
+- **O botão vira a assinatura.** Ao assinar:
+  1. O texto "Assinar" se abre e some.
+  2. A pílula se achata e se estica até virar uma linha fina.
+  3. "Assinado" / "Signed" é escrito sobre a linha, em cursivo, da esquerda para a direita. O efeito é uma máscara que revela a palavra, na fonte **Allura** do Google Fonts, escolhida por enquanto.
+  4. O total atualiza.
+  Nas próximas visitas do mesmo navegador, a área já começa como linha com "Assinado", sem animação.
 - Mensagens aparecem numa linha própria **acima do botão, fora dele**. O texto do botão nunca muda para mostrar erro.
   - **Erro, em vermelho:** "Tente de novo" / "Try again".
-  - **Já assinou, em branco:** "Você já assinou esse portfólio" / "You already signed this portfolio". Aparece quando a pessoa clica no botão que já está `Assinado ✓`, e também quando a API responde que o código dela já existia.
+  - **Já assinou, em branco:** "Você já assinou esse portfólio" / "You already signed this portfolio". Aparece quando a pessoa clica na assinatura que já está lá, e também quando a API responde que o código dela já existia.
   - No modo claro, o branco ficaria invisível no fundo claro, então a mensagem usa a cor do texto (`var(--ink)`): branca no escuro e preta no claro. O vermelho tem um tom para cada modo, legível nos dois.
 - Textos em português e inglês, trocando junto com o resto da página:
   - "1 pessoa assinou este portfólio" / "N pessoas assinaram este portfólio"
   - "1 person signed this portfolio" / "N people signed this portfolio"
   - Total zero: "Ainda sem assinaturas" / "No signatures yet"
-  - Botão: "Assinar" / "Sign", e depois "Assinado ✓" / "Signed ✓"
+  - Botão: "Assinar" / "Sign"; depois de assinado, a palavra cursiva "Assinado" / "Signed"
 - Modo terminal: `assinar` (atalho `sign`) assina e responde com o total; `assinaturas` (atalho `signatures`) mostra o total. Os dois entram no `help`, na seção de atalhos.
 - Uma assinatura por pessoa, com trava básica:
   - **No navegador:** `localStorage` guarda que a pessoa assinou.
-  - **Na API:** guarda por 24 horas um código feito do IP junto com o `User-Agent`. Se o código ainda existir, o clique não soma de novo. A resposta diz que a pessoa já assinou, o botão vira `Assinado ✓` e aparece a mensagem "Você já assinou esse portfólio".
+  - **Na API:** guarda por 24 horas um código feito do IP junto com o `User-Agent`. Se o código ainda existir, o clique não soma de novo. A resposta diz que a pessoa já assinou, a área vira "Assinado" e aparece a mensagem "Você já assinou esse portfólio".
 - Limite de pedidos: no máximo 10 assinaturas por minuto por código. Acima disso, a API responde `429`.
 
 ## Fora do escopo
@@ -30,7 +40,7 @@ Tudo precisa ser grátis e sem login.
 - Painel de administração. O total pode ser visto direto no console do Upstash.
 
 ## Anti-objetivos
-- O visitante nunca vê um erro. Se a API não responder em 5 segundos, ou responder com erro, a linha inteira fica escondida (atributo `hidden`), sem deixar espaço vazio.
+- O visitante nunca vê um erro. Se a API não responder em 5 segundos, ou responder com erro, a seção inteira fica escondida (atributo `hidden`), sem deixar espaço vazio: o site termina em Contato, como hoje.
 - Nenhuma senha no código do site nem no repositório.
 - Nenhum IP guardado, nem em log. Só o código gerado com HMAC e uma chave secreta.
 - Não barrar para sempre pessoas diferentes na mesma rede: a trava da API dura 24 horas e inclui o `User-Agent`.
@@ -77,18 +87,18 @@ CORS: só aceita as origens `https://migueldev-gh.github.io`, `http://localhost:
 
 ### Site
 - O endereço da API fica numa constante no início do arquivo novo (`js/assinar.js`).
-- Ao carregar a página: se houver `assinou` no `localStorage`, o botão já começa como `Assinado ✓`. Em seguida o site faz `GET /total`. Se der certo, mostra a linha; se falhar, ela continua escondida.
-- O botão `Assinado ✓` continua clicável (`aria-disabled="true"`, não `disabled`), para poder mostrar a mensagem de quem já assinou.
+- Ao carregar a página: se houver `assinou` no `localStorage`, a área já começa como linha com "Assinado", sem animação. Em seguida o site faz `GET /total`. Se der certo, mostra a seção; se falhar, ela continua escondida.
+- Depois de assinado, a área continua clicável (`aria-disabled="true"`, não `disabled`), para poder mostrar a mensagem de quem já assinou.
 - Ao clicar em `Assinar`: o botão fica ocupado (ignora novos cliques) e o site faz `POST /assinar`.
-  - **Resposta `200` com `novo: true`:** grava `assinou`, mostra o total que veio e o botão vira `Assinado ✓`.
+  - **Resposta `200` com `novo: true`:** grava `assinou`, mostra o total que veio e começa a animação do botão virando assinatura.
   - **Resposta `200` com `novo: false`:** faz o mesmo e ainda mostra, em branco, "Você já assinou esse portfólio".
-  - **Resposta `429` ou erro:** o botão volta a ser `Assinar` e aparece, em vermelho, "Tente de novo".
-- Ao clicar em `Assinado ✓`: nenhum pedido à API. Só aparece a mensagem em branco.
+  - **Resposta `429` ou erro:** o botão continua como pílula `Assinar` e aparece, em vermelho, "Tente de novo".
+- Ao clicar na assinatura: nenhum pedido à API. Só aparece a mensagem em branco.
 - As mensagens ficam na linha acima do botão, com `role="status"`, e somem depois de alguns segundos. Essa linha tem altura reservada, para o botão não pular quando uma mensagem aparece ou some.
 - No terminal, `assinar` de quem já assinou responde "Você já assinou esse portfólio", e um erro responde em vermelho.
-- Quando o idioma muda, a linha é traduzida junto com o resto (`render()` em `js/textos.js`), e entra na lista de linhas cobertas pelas tarjas da troca de idioma.
+- Quando o idioma muda, os textos da seção são traduzidos (a palavra cursiva troca sem repetir a animação) junto com o resto (`render()` em `js/textos.js`), e entra na lista de linhas cobertas pelas tarjas da troca de idioma.
 - O total usa `aria-live="polite"` para leitores de tela.
-- O visual segue a seção Contato: o texto em `var(--soft)` e a fonte de interface, como os links `.net`, e o botão no mesmo estilo dos botões da página.
+- Visual: a pílula tem borda de 1px em `var(--ink)` e texto em IBM Plex Sans; o total usa IBM Plex Mono em `var(--soft)`; a linha final usa `var(--edge)`. A fonte Allura entra no link do Google Fonts que já existe no `index.html`.
 
 ### Testes
 - **API:** testes com `node --test` em `api/`, usando um Redis falso em memória no lugar do `fetch`. Eles cobrem:
@@ -109,7 +119,7 @@ CORS: só aceita as origens `https://migueldev-gh.github.io`, `http://localhost:
 O README ganha uma seção curta explicando a pasta `api/`, os segredos e como publicar.
 
 ## Decisões do construtor
-- `js/assinar.js` carrega depois de `js/textos.js` e antes de `js/terminal.js`. Ele expõe as funções de assinar e ler o total para o terminal usar, e `render()` chama a tradução dele do mesmo jeito que já chama `indicaFaixa`, ou seja, só se ela existir.
+- Os arquivos novos são `css/assinar.css` e `js/assinar.js`. `js/assinar.js` carrega depois de `js/textos.js` e antes de `js/terminal.js`. Ele expõe as funções de assinar e ler o total para o terminal usar, e `render()` chama a tradução dele do mesmo jeito que já chama `indicaFaixa`, ou seja, só se ela existir.
 - No terminal, se a API estiver fora do ar, os comandos respondem "Não consegui falar com o servidor agora" / "Couldn't reach the server right now".
 - `api/` tem um `package.json` só com `wrangler` como dependência de desenvolvimento, e um `wrangler.toml` com o nome `assinaturas`.
 - Nomes de arquivos, classes e funções, seguindo o estilo em português do projeto.
