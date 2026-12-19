@@ -1,8 +1,12 @@
 // ---------- conteúdo ----------
 // Para trocar um projeto, edite só este bloco. Cada texto é [português, inglês].
+// lang: linguagem principal, mostrada na lista. draft: 1 marca como "em andamento".
+// fotos (opcional): [{ src: 'img/projetos/<id>/1.webp', alt: ['…', '…'] }], de qualquer tamanho.
+// nodes/edges (opcional): diagrama usado só no modo terminal.
 const PROJECTS = [
   {
     id: 'omni',
+    lang: 'Go',
     kind: 'soft',
     name: 'OMNI',
     short: [
@@ -27,6 +31,7 @@ const PROJECTS = [
   },
   {
     id: 'bentester',
+    lang: 'Python',
     kind: 'soft',
     name: 'BenTester',
     short: [
@@ -52,6 +57,7 @@ const PROJECTS = [
   },
   {
     id: 'pc-overview',
+    lang: 'TypeScript',
     kind: 'soft',
     name: 'PC-Overview',
     short: ['Mostra o hardware do computador em tempo real.', 'Shows your computer hardware in real time.'],
@@ -72,6 +78,7 @@ const PROJECTS = [
   },
   {
     id: 'prompt-it',
+    lang: 'TypeScript',
     kind: 'soft',
     name: 'Prompt-it',
     short: [
@@ -99,6 +106,7 @@ const PROJECTS = [
   },
   {
     id: 'noxgui',
+    lang: 'C++',
     kind: 'soft',
     draft: 1,
     name: 'NoxGUI',
@@ -123,7 +131,94 @@ const PROJECTS = [
     edges: ['ed-css', 'ed-cpp', 'css-en', 'cpp-en', 'en-bin'],
   },
   {
+    id: 'webfvm',
+    lang: 'Go',
+    kind: 'soft',
+    name: 'WebFVM',
+    short: ['Um desktop Linux completo dentro do navegador.', 'A full Linux desktop inside the browser.'],
+    lead: [
+      'Uma extensão de navegador cria e controla ambientes Linux (Alpine ou Lubuntu) que rodam em contêineres Docker e aparecem numa aba, pelo noVNC. Um programa em Go faz a ponte entre a extensão e o Docker: cria o contêiner, escolhe as portas e limita a memória.',
+      'A browser extension creates and controls Linux desktops (Alpine or Lubuntu) that run in Docker containers and show up in a tab through noVNC. A Go program bridges the extension and Docker: it creates the container, picks the ports and caps the memory.',
+    ],
+    role: ['Projeto pessoal', 'Personal project'],
+    stack: 'Go, Docker, TigerVNC, noVNC, JavaScript',
+    links: [['GitHub', 'https://github.com/MiguelDev-GH/WebFVM']],
+  },
+  {
+    id: 'weblang',
+    lang: 'C',
+    kind: 'soft',
+    name: 'WebLang',
+    short: ['Uma linguagem de programação feita só para a web.', 'A programming language made only for the web.'],
+    lead: [
+      'O compilador, escrito em C, transforma WebLang em JavaScript para o navegador e em Node.js para o servidor. Rotas, middlewares, banco de dados, JWT, cookies, sessões, criptografia e componentes de interface já fazem parte da sintaxe, sem framework.',
+      'The compiler, written in C, turns WebLang into JavaScript for the browser and Node.js for the server. Routes, middleware, a database, JWT, cookies, sessions, encryption and UI components are part of the syntax, with no framework.',
+    ],
+    role: ['Projeto pessoal', 'Personal project'],
+    stack: 'C, JavaScript, Node.js',
+    links: [['GitHub', 'https://github.com/MiguelDev-GH/WebLang']],
+  },
+  {
+    id: 'kreatorjs',
+    lang: 'JavaScript',
+    kind: 'soft',
+    draft: 1,
+    name: 'KreatorJS',
+    short: ['Monta aplicações JavaScript arrastando componentes.', 'Builds JavaScript apps by dragging components.'],
+    lead: [
+      'Uma IDE visual para desktop: os componentes são arrastados para a tela, os eventos são configurados por menus e o projeto é exportado pronto. A ideia também era testar até onde dava para ir construindo com IA.',
+      'A visual desktop IDE: components are dragged onto the canvas, events are set up from menus and the project is exported ready to run. The idea was also to see how far building with AI could go.',
+    ],
+    role: ['Projeto pessoal', 'Personal project'],
+    stack: 'Electron, JavaScript, HTML, CSS',
+    links: [['GitHub', 'https://github.com/MiguelDev-GH/KreatorJS']],
+  },
+  {
+    id: 'react-generator',
+    lang: 'Python',
+    kind: 'soft',
+    name: 'React Project Generator',
+    short: ['Gera e publica um app React a partir de um pedido.', 'Generates and deploys a React app from one request.'],
+    lead: [
+      'A pessoa descreve o que quer e um modelo de IA, local ou na nuvem, escreve a interface em React com Tailwind. O app já sai ligado a um banco no Supabase e é publicado no Surge com um único comando.',
+      'You describe what you want and an AI model, local or in the cloud, writes the interface in React with Tailwind. The app comes wired to a Supabase database and is deployed to Surge with a single command.',
+    ],
+    role: ['Projeto pessoal', 'Personal project'],
+    stack: 'Python, React, Tailwind, Supabase, Gemini, Ollama',
+    links: [['GitHub', 'https://github.com/MiguelDev-GH/React-Project-Generator']],
+  },
+  {
+    id: 'code-analyser',
+    lang: 'JavaScript',
+    kind: 'soft',
+    draft: 1,
+    name: 'Code Analyser',
+    short: ['Desenha uma representação visual do código com IA.', 'Draws a visual map of a codebase with AI.'],
+    lead: [
+      'Uma aplicação com cliente e servidor que lê um código e usa IA para montar uma representação visual dele, para entender a estrutura de um projeto sem abrir arquivo por arquivo.',
+      'A client and server app that reads code and uses AI to build a visual representation of it, to understand how a project is laid out without opening file after file.',
+    ],
+    role: ['Projeto pessoal', 'Personal project'],
+    stack: 'JavaScript, Node.js, HTML, CSS',
+    links: [['GitHub', 'https://github.com/MiguelDev-GH/Code-Analyser-and-Visualizer']],
+  },
+  {
+    id: 'vivid',
+    lang: 'Python',
+    kind: 'soft',
+    name: 'Vivid',
+    short: ['Chatbot de apoio emocional para jovens.', 'Emotional support chatbot for young people.'],
+    lead: [
+      'Feito em equipe no hackathon Silverback, para o desafio de saúde mental de jovens. O chatbot conversa, procura sinais de sofrimento emocional e sugere formas de lidar com o problema na hora.',
+      'Built by a team at the Silverback hackathon, for the youth mental health challenge. The chatbot talks, looks for signs of emotional distress and suggests ways to cope right away.',
+    ],
+    role: ['Projeto em equipe, hackathon', 'Team project, hackathon'],
+    stack: 'Python, Streamlit',
+    links: [['GitHub', 'https://github.com/MiguelDev-GH/Vivid']],
+  },
+  {
     id: 'robo',
+    lang: 'C++',
     kind: 'hard',
     draft: 1,
     name: 'KwidFC',
@@ -148,6 +243,7 @@ const PROJECTS = [
   },
   {
     id: 'assistente',
+    lang: 'C++',
     kind: 'hard',
     draft: 1,
     name: ['Assistente de voz', 'Voice assistant'],
@@ -278,12 +374,15 @@ const EN = {
 };
 const UI = {
   state: ['Estado', 'Status'],
-  draftT: ['rascunho, texto provisório', 'draft, placeholder text'],
+  draftT: ['em andamento', 'in progress'],
   role: ['Meu papel', 'My role'],
   stack: ['Tecnologias', 'Built with'],
   back: ['Voltar à lista', 'Back to the list'],
   next: ['Próximo projeto', 'Next project'],
   draft: ['rascunho', 'draft'],
+  andamento: ['em andamento', 'in progress'],
+  fotos: ['Fotos de', 'Photos of'],
+  ampliar: ['Ampliar foto', 'Enlarge photo'],
   copy: ['Copiar e-mail', 'Copy email'],
   eu: ['Foto de Miguel. Ative para vê-lo falando', 'Photo of Miguel. Activate to see him talking'],
   copied: ['E-mail copiado', 'Email copied'],

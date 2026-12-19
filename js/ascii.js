@@ -284,45 +284,10 @@ window.fazAscii = (cv, qual) => {
     });
     x.globalAlpha = 1;
   }
-  return { size, draw, t0, nasce: (n) => (born = n) };
+  return { size, draw, t0, nasce: (n) => (born = n), ids: Object.keys(ART) };
 };
+// quais projetos têm desenho (o modo terminal só oferece o .ascii para esses)
 {
-  const cv = $('#ascii'),
-    A = fazAscii(cv, () => PROJECTS[cur].id),
-    { size, draw, t0 } = A;
-  let vis = false,
-    last = 0;
-  window.asciiPick = () => {
-    size();
-    A.nasce(calm ? -1e4 : performance.now());
-    if (calm) draw(t0 + 700);
-  };
-  window.__ascii = (ms) => {
-    A.nasce(-1e4);
-    draw(t0 + ms);
-  };
-  function loop(now) {
-    if (!vis) return;
-    if (now - last > 38 && !window.modoTTY) {
-      last = now;
-      draw(now);
-    }
-    requestAnimationFrame(loop);
-  }
-  const ioA = new IntersectionObserver(([e]) => {
-    const w = vis;
-    vis = e.isIntersecting && !calm;
-    if (vis && !w) requestAnimationFrame(loop);
-  });
-  ioA.observe(cv);
-  const roA = new ResizeObserver(() => {
-    size();
-    draw(calm ? t0 + 700 : performance.now());
-  });
-  roA.observe(cv);
-  document.fonts.load('500 12px "IBM Plex Mono"').then(() => {
-    size();
-    draw(calm ? t0 + 700 : performance.now());
-  });
-  addEventListener('mode', () => draw(performance.now()));
+  const ids = fazAscii(document.createElement('canvas'), () => '').ids;
+  window.temAscii = (id) => ids.includes(id);
 }

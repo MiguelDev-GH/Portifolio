@@ -31,7 +31,8 @@
     const pr = {};
     PROJECTS.forEach((p, i) => {
       const s = slug(i),
-        d = { [s + '.ascii']: () => ascii(p), 'README.md': () => leia(p, i) };
+        d = { 'README.md': () => leia(p, i) };
+      if (temAscii(p.id)) d[s + '.ascii'] = () => ascii(p);
       if (liga(p)) d['github_link.txt'] = () => elo(p);
       pr[s] = d;
     });
@@ -97,7 +98,7 @@
         .map((x) => `<span>${esc(x)}</span>`)
         .join(
           '',
-        )}</dd></div></dl><div class="acoes">${bt('cat ' + b + s + '.ascii', t('ver desenho', 'see drawing'))}${u ? `<a href="${u}" target="_blank" rel="noopener">GitHub</a>` : ''}</div>`,
+        )}</dd></div></dl><div class="acoes">${temAscii(p.id) ? bt('cat ' + b + s + '.ascii', t('ver desenho', 'see drawing')) : ''}${u ? `<a href="${u}" target="_blank" rel="noopener">GitHub</a>` : ''}</div>`,
     );
   }
   const elo = (p) => diz(`<a href="${liga(p)}" target="_blank" rel="noopener">${liga(p)}</a>`);
