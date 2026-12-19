@@ -1,0 +1,117 @@
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: transparent;
+  color: #fff;
+  touch-action: none;
+  cursor: pointer;
+  animation: gone 0s 12s forwards;
+}
+@keyframes gone {
+  to {
+    visibility: hidden;
+  }
+}
+#veil canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent;
+}
+#veil.seco {
+  background: #000;
+}
+.xterm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(46em, calc(100% - 28px));
+  height: 37em;
+  border: 1px solid #8c8c8c;
+  background: #000;
+  color: #fff;
+  font:
+    400 min(15px, 2.62vw, 2.05svh)/1.5 'IBM Plex Mono',
+    monospace;
+  text-align: left;
+  padding: 1.4em 1.2em 1em;
+  opacity: 0;
+}
+.xterm .tit {
+  position: absolute;
+  top: -0.8em;
+  left: 0.8em;
+  padding: 0 0.55em;
+  background: #000;
+  color: #ababab;
+}
+.xterm p {
+  margin: 0;
+  min-height: 1.5em;
+  white-space: pre;
+}
+.xterm b {
+  font-weight: 500;
+}
+.xterm .d {
+  color: #8a8a8a;
+}
+.xterm .c {
+  color: #c4c4c4;
+}
+.cur {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.2em;
+  vertical-align: -0.22em;
+  background: #fff;
+}
+.ff {
+  display: flex;
+  gap: 1.8em;
+  align-items: center;
+  margin-bottom: 1.5em;
+}
+.ff pre {
+  margin: 0;
+  font:
+    500 0.56em/1 'IBM Plex Mono',
+    monospace;
+  color: #fff;
+}
+.ff pre .m2 {
+  color: #8f8f8f;
+}
+.ff pre .m3 {
+  color: #5c5c5c;
+}
+.ff .tons i {
+  display: inline-block;
+  width: 1.9em;
+  height: 1em;
+  vertical-align: middle;
+}
+.pre header,
+.pre .logo,
+.pre .intro p,
+.pre .go {
+  opacity: 0;
+}
+.pre .intro p,
+.pre .go {
+  translate: 0 26px;
+}
+.intro p,
+.intro .go {
+  transition:
+    opacity 0.8s 0.55s,
+    translate 0.8s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.2s;
+}
+.intro .go {
+  transition-delay: 0.75s, 0.75s, 0s;
+}

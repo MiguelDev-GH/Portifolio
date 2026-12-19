@@ -1,0 +1,122 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: radial-gradient(60% 46% at 50% -6%, var(--glow), var(--bg) 100%);
+}
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero h1 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  transform: translateY(-50%);
+  text-align: center;
+  font: 400 min(12.4vw, 30svh, 190px)/0.9 var(--show);
+}
+.hero h1 span {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+}
+.hero h1 .last {
+  font-size: 0.335em;
+  line-height: 1.25;
+  margin-top: 0.22em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--out);
+}
+.hero h1 .last span {
+  display: inline;
+}
+.hero.gl {
+  background: none;
+}
+.hero.gl h1 {
+  opacity: 0;
+}
+.intro {
+  position: absolute;
+  bottom: clamp(28px, 6svh, 64px);
+  left: 0;
+  right: 0;
+}
+.intro .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  width: min(1400px, 100% - 40px);
+}
+.intro p {
+  text-wrap: balance;
+  max-width: 30em;
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.45;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero h1 {
+    --w: min(74vw, 46svh);
+    position: static;
+    transform: none;
+    margin: 0 20px clamp(44px, 16svh, 150px);
+    text-align: left;
+    line-height: 0.8;
+  }
+  .hero h1 span,
+  .hero h1 .last span {
+    display: block;
+    margin: 0;
+    line-height: 0.8;
+  }
+  .hero h1 .first {
+    font-size: calc(var(--w) / 4.707);
+    margin-left: -0.05em;
+  }
+  .hero h1 .last {
+    font-size: inherit;
+  }
+  .hero h1 .last span {
+    margin-top: calc(var(--w) * 0.035);
+  }
+  .hero h1 .last span:first-child {
+    font-size: calc(var(--w) / 5.198);
+    margin-left: -0.03em;
+  }
+  .hero h1 .last span:last-child {
+    font-size: calc(var(--w) / 4.663);
+    margin-left: -0.05em;
+  }
+  .intro {
+    position: relative;
+    bottom: auto;
+    padding-bottom: clamp(28px, 6svh, 64px);
+  }
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font: 500 16px/1 var(--ui);
+}
+.go:hover {
+  background: var(--goh);
+}

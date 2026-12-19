@@ -1,0 +1,353 @@
+#projetos {
+  padding-top: clamp(96px, 9vw, 120px);
+  scroll-margin-top: -88px;
+}
+.rv > li {
+  opacity: 0;
+}
+.rv.seen > li {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--n, 0) * 70ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+#projetos > .wrap {
+  width: min(1400px, 100% - 32px);
+}
+.tui {
+  display: grid;
+  gap: 14px 10px;
+  margin-top: 40px;
+  grid-template: 'tree art read' auto 'tree flow flow' auto 'cmd cmd cmd' auto/240px minmax(0, 1fr) minmax(
+      0,
+      1.2fr
+    );
+  font: 400 15px/1.6 var(--mono);
+}
+.pane {
+  position: relative;
+  border: 1px solid var(--edge);
+  padding: 22px 18px 16px;
+  transition: border-color 0.25s;
+}
+.pane:hover,
+.pane:focus-within {
+  border-color: var(--ink);
+}
+.pane > h3 {
+  position: absolute;
+  top: -0.75em;
+  left: 12px;
+  margin: 0;
+  padding: 0 8px;
+  background: var(--bg);
+  font: 400 14px/1.5 var(--mono);
+  color: var(--soft);
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#tree {
+  grid-area: tree;
+}
+#art {
+  grid-area: art;
+  padding: 0;
+  min-height: 300px;
+  overflow: visible;
+}
+#art canvas {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+}
+#read {
+  grid-area: read;
+}
+#flow {
+  grid-area: flow;
+  display: grid;
+  align-items: center;
+  min-height: 290px;
+}
+#cmd {
+  grid-area: cmd;
+  padding: 14px 18px 8px;
+}
+#tree p {
+  color: var(--dim);
+  margin: 0 0 2px;
+}
+#tree p ~ p {
+  margin-top: 16px;
+}
+#tree button {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0 8px 0 2px;
+  text-align: left;
+  white-space: nowrap;
+}
+#tree button i {
+  font-style: normal;
+  color: var(--dim);
+}
+#tree button:hover {
+  background: var(--btn);
+}
+#tree button[aria-current='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+#tree button[aria-current='true'] i {
+  color: inherit;
+}
+#read .cat {
+  color: var(--dim);
+}
+#read .cat b {
+  font-weight: 400;
+  color: var(--ink);
+}
+#read .cat b.ing::after {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: var(--ink);
+}
+#dname {
+  font: 400 clamp(26px, 2.9vw, 42px)/1.1 var(--show);
+  margin: 14px 0 12px;
+}
+#dlead {
+  font: 400 17px/1.55 var(--text);
+  max-width: 38em;
+}
+#dfacts {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 4px;
+}
+#dfacts div {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: 8px;
+}
+#dfacts dt {
+  color: var(--dim);
+}
+#dfacts dd {
+  margin: 0;
+}
+#dlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+#dlinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+#dlinks a:hover {
+  background: var(--goh);
+}
+.in {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+#msg {
+  color: var(--soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#msg:not(:empty) {
+  padding: 4px 0 10px;
+}
+#msg button {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.7em;
+}
+.line label {
+  color: var(--dim);
+  white-space: nowrap;
+}
+.ask:focus-within label {
+  color: var(--ink);
+}
+#tin {
+  flex: 1 1 11em;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--mono);
+}
+#tin::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+.keys {
+  display: flex;
+  gap: 4px;
+}
+.keys button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  color: var(--soft);
+}
+.keys button:hover {
+  background: var(--btn);
+  color: var(--ink);
+}
+#tour {
+  position: relative;
+}
+#tour::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+#tour.play::after {
+  animation: fillup 9s linear both;
+}
+#tour.wait::after {
+  animation-play-state: paused;
+}
+@keyframes fillup {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 1000px) {
+  .tui {
+    grid-template: 'tree art' 300px 'tree read' auto 'flow flow' auto 'cmd cmd' auto/226px minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .tui {
+    grid-template: 'tree' auto 'art' 250px 'read' auto 'flow' auto 'cmd' auto/minmax(0, 1fr);
+  }
+  #art {
+    min-height: 0;
+  }
+  #flow {
+    min-height: 0;
+    padding-inline: 4px;
+  }
+  #tree {
+    padding: 14px 6px 6px;
+  }
+  #tree > div {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #tree p,
+  #tree button i {
+    display: none;
+  }
+  #tree button {
+    width: auto;
+    min-height: 44px;
+    padding: 0 13px;
+    flex: none;
+  }
+  #rows {
+    overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent var(--a, 0px),
+      #000 calc(var(--a, 0px) * 2.2),
+      #000 calc(100% - var(--b, 0px) * 2.2),
+      transparent calc(100% - var(--b, 0px))
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent var(--a, 0px),
+      #000 calc(var(--a, 0px) * 2.2),
+      #000 calc(100% - var(--b, 0px) * 2.2),
+      transparent calc(100% - var(--b, 0px))
+    );
+  }
+  #tree .mais {
+    display: flex;
+    position: absolute;
+    top: 14px;
+    right: 0;
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+    color: var(--ink);
+    background: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  #tree .mais[data-d='-1'] {
+    right: auto;
+    left: 0;
+  }
+  #tree .mais.ha {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #tree.convida .mais[data-d='1'] {
+    animation: vai 1.1s ease-in-out 3;
+  }
+  @keyframes vai {
+    50% {
+      transform: translateX(5px);
+    }
+  }
+  .trilho {
+    display: block;
+    position: absolute;
+    left: calc(var(--p, 0) * (100% - var(--t, 100%)));
+    bottom: -1px;
+    width: var(--t, 100%);
+    height: 2px;
+    background: var(--ink);
+  }
+}
+@media (min-width: 701px) {
+  .mais,
+  .trilho {
+    display: none !important;
+  }
+}

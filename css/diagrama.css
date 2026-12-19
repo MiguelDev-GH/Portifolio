@@ -1,0 +1,40 @@
+.lead {
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.5;
+  max-width: 36em;
+  margin: 20px 0 26px;
+}
+#dia {
+  display: block;
+  width: 100%;
+}
+#dia text {
+  font: 400 14px var(--ui);
+  fill: var(--ink);
+}
+#dia circle {
+  fill: var(--ink);
+}
+#dia .s {
+  fill: var(--soft);
+  font-size: 13px;
+}
+#dia rect {
+  fill: var(--node);
+  stroke: var(--edge);
+}
+#dia .w {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-dasharray: 1;
+  animation: dr 1s ease both;
+}
+#dia .n {
+  animation: ap 0.5s ease both;
+}
+@keyframes ap {
+  from {
+    opacity: 0;
+  }
+}

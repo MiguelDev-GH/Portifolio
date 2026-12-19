@@ -1,0 +1,121 @@
+.contact {
+  position: relative;
+  padding-block: clamp(96px, 13vw, 170px) 40px;
+  background: radial-gradient(60% 70% at 50% 106%, var(--foot), transparent 100%);
+}
+.mailrow {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.6vw, 22px);
+  margin: 44px 0 22px;
+}
+.mail {
+  font: 400 clamp(14px, 4.2vw, 54px)/1.15 var(--show);
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) and (min-width: 701px) {
+  .mail {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px var(--ink);
+    background: linear-gradient(90deg, transparent 0 40%, var(--ink) 60%) 100% 0/250% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-position 0.75s cubic-bezier(0.45, 0.05, 0.2, 1);
+  }
+  .mail:hover,
+  .mail:focus-visible {
+    background-position: 0 0;
+  }
+}
+.copyi {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+  transition: color 0.3s;
+}
+.copyi:hover {
+  color: var(--ink);
+}
+.copyi svg {
+  width: clamp(20px, 2.5vw, 30px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.two {
+  transition: opacity 0.25s;
+}
+.two rect {
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.copyi:hover rect {
+  transform: translate(1.5px, 1.5px);
+}
+.ok {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.35s ease,
+    opacity 0.1s;
+}
+.done .two {
+  opacity: 0;
+}
+.done .ok {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+#copied {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  white-space: nowrap;
+  font: 400 15px/1.3 var(--ui);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.done #copied {
+  opacity: 1;
+}
+.net {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+  margin-top: 64px;
+}
+.net a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  text-decoration: none;
+  color: var(--soft);
+  font: 400 17px/1.3 var(--ui);
+}
+.net a:hover {
+  color: var(--ink);
+}
+.brand {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+  flex: none;
+  transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.net a:hover .brand {
+  transform: scale(1.14);
+}
+.foot {
+  font: 400 15px/1.5 var(--ui);
+  color: var(--soft);
+  margin-top: 96px;
+}
