@@ -1,7 +1,7 @@
 // ---------- assinaturas: o botão vira a palavra "Assinado", e o total vem do Redis pela API em api/ ----------
 {
-  // endereço do Worker; vazio deixa a seção escondida. Para testar com a API local: localStorage.assinaApi = 'http://localhost:8787'
-  const API_PADRAO = '';
+  // endereço do Worker (vazio deixaria a seção escondida). Para testar com a API local: localStorage.assinaApi = 'http://localhost:8787'
+  const API_PADRAO = 'https://assinaturas.portifolio-390.workers.dev';
   const TX = {
     btn: ['Assinar', 'Sign'],
     sig: ['Assinado', 'Signed'],
