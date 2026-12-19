@@ -197,3 +197,90 @@
     gap: 0;
   }
 }
+/* faixa de fotos: altura fixa, largura de cada foto livre */
+.fotos-pe {
+  position: relative;
+  margin-top: 20px;
+}
+.fotos {
+  display: flex;
+  gap: 10px;
+  height: 240px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+.fotos::-webkit-scrollbar {
+  display: none;
+}
+.foto {
+  flex: none;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--face);
+}
+.foto img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.foto:hover {
+  border-color: var(--ink);
+}
+.fotos-pe .barra {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--p, 0) * (100% - var(--t, 100%)));
+  width: var(--t, 100%);
+  height: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.fotos-pe:not(.rola) .barra {
+  display: none;
+}
+/* foto ampliada */
+.zoom {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: none;
+  place-items: center;
+  cursor: zoom-out;
+}
+.zoom[open] {
+  display: grid;
+}
+.zoom::backdrop {
+  background: rgba(0, 0, 0, 0.86);
+}
+.zoom img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 10px;
+}
+.zoom .sai {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  color: #fff;
+  font: 400 30px/1 var(--ui);
+}
+@media (max-width: 700px) {
+  .fotos {
+    height: 160px;
+  }
+}

@@ -99,6 +99,51 @@ $('#plist').addEventListener('click', (e) => {
   const b = e.target.closest('.linha');
   if (b) alterna(+b.dataset.p);
 });
+// ---- fotos: faixa com altura fixa e largura livre (aceita qualquer proporção); clicar amplia
+window.fotosHTML = (p) =>
+  p.fotos && p.fotos.length
+    ? `<div class="fotos-pe"><div class="fotos" role="group" aria-label="${tr(UI.fotos)} ${escP(tr(p.name))}">${p.fotos
+        .map(
+          (f, k) =>
+            `<button type="button" class="foto" data-f="${k}" aria-label="${tr(UI.ampliar)}"><img src="${f.src}" alt="${escP(f.alt ? tr(f.alt) : tr(p.name))}" loading="lazy" decoding="async"></button>`,
+        )
+        .join('')}</div><span class="barra" aria-hidden="true"></span></div>`
+    : '';
+// a barrinha sobre a faixa mostra onde se está, como nos atalhos do terminal; só aparece quando a faixa não cabe
+function barraDaFaixa(f) {
+  const m = f.scrollWidth - f.clientWidth,
+    pe = f.parentNode;
+  pe.classList.toggle('rola', m > 4);
+  pe.style.setProperty('--p', m > 0 ? Math.min(1, Math.max(0, f.scrollLeft / m)) : 0);
+  pe.style.setProperty('--t', (f.clientWidth / f.scrollWidth) * 100 + '%');
+}
+const roFotos = new ResizeObserver((es) => es.forEach((e) => barraDaFaixa(e.target)));
+window.barrasFotos = () =>
+  $$('#plist .fotos').forEach((f) => {
+    if (f.dataset.ok) return barraDaFaixa(f);
+    f.dataset.ok = 1;
+    f.addEventListener('scroll', () => barraDaFaixa(f), { passive: true });
+    f.querySelectorAll('img').forEach((i) => i.addEventListener('load', () => barraDaFaixa(f)));
+    roFotos.observe(f);
+  });
+const zoom = document.createElement('dialog');
+zoom.className = 'zoom';
+zoom.innerHTML = '<img alt=""><button type="button" class="sai"></button>';
+document.body.append(zoom);
+let deOnde = null;
+$('#plist').addEventListener('click', (e) => {
+  const b = e.target.closest('.foto');
+  if (!b) return;
+  const i = b.querySelector('img');
+  deOnde = b;
+  zoom.querySelector('img').src = i.src;
+  zoom.querySelector('img').alt = i.alt;
+  zoom.querySelector('.sai').textContent = '×';
+  zoom.querySelector('.sai').setAttribute('aria-label', tr(UI.close));
+  zoom.showModal();
+});
+zoom.addEventListener('click', () => zoom.close()); // clicar na foto, fora dela ou no × fecha
+zoom.addEventListener('close', () => deOnde && deOnde.focus({ preventScroll: true }));
 {
   // #projeto-<id> no endereço abre esse projeto
   const id = location.hash.startsWith('#projeto-') && location.hash.slice(9),
