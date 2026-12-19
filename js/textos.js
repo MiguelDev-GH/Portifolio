@@ -340,14 +340,16 @@ function lines() {
       } else ls.push({ l: r.left, r: r.right, t: r.top, b: r.bottom });
     }
     const top = !!el.closest('header,#btm') || !!fixo,
-      fs = parseFloat(st.fontSize);
+      fs = parseFloat(st.fontSize),
+      cursiva = el.matches('.sig'),
+      folga = cursiva ? fs * 0.42 : 3; // a letra cursiva passa da caixa do texto nos floreios (o "d" de Signed, uns 25px)
     ls.forEach((o, i) => {
       const m = (o.t + o.b) / 2,
-        hh = Math.min(o.b - o.t, fs * 1.16) / 2;
+        hh = cursiva ? (o.b - o.t) / 2 + fs * 0.1 : Math.min(o.b - o.t, fs * 1.16) / 2;
       out.set((el.id || el.dataset.i || el.tagName + n) + '|' + i, {
-        x: o.l - 3 + (top ? 0 : scrollX),
+        x: o.l - folga + (top ? 0 : scrollX),
         y: m - hh + (top ? 0 : scrollY),
-        w: o.r - o.l + 6,
+        w: o.r - o.l + folga * 2,
         h: hh * 2,
         v: m,
         top,
