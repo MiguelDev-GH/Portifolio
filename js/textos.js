@@ -306,7 +306,7 @@ function lines() {
   // linhas de texto traduzível que estão na tela agora
   const out = new Map();
   $$(
-    '[data-i],#assinar .msg,#assinar .lbl,#assinar .cnt,#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
+    '[data-i],#assinar .msg,#assinar .lbl,#assinar .feito .sig,#assinar .cnt,#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
   ).forEach((el, n) => {
     if (menu.classList.contains('abre') && !el.closest('#menu')) return;
     if (el.closest('.rv:not(.seen)') || (el.closest('.rows') && el.matches('em'))) return;
@@ -321,8 +321,11 @@ function lines() {
       g.selectNodeContents(nos.currentNode);
       rets.push(...g.getClientRects());
     }
+    // a assinatura fica fixa na tela e só aparece abaixo de onde Contato termina
+    const fixo = el.closest('#assinar'),
+      teto = fixo ? Math.max(0, fixo.getBoundingClientRect().top) : 0;
     for (const r of rets) {
-      if (r.width < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+      if (r.width < 2 || r.bottom < teto || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
       const c = r.top + r.height / 2,
         l = ls.find((o) => c > o.t && c < o.b);
       if (l) {
@@ -332,7 +335,7 @@ function lines() {
         l.b = Math.max(l.b, r.bottom);
       } else ls.push({ l: r.left, r: r.right, t: r.top, b: r.bottom });
     }
-    const top = !!el.closest('header,#btm'),
+    const top = !!el.closest('header,#btm') || !!fixo,
       fs = parseFloat(st.fontSize);
     ls.forEach((o, i) => {
       const m = (o.t + o.b) / 2,
@@ -344,7 +347,7 @@ function lines() {
         h: hh * 2,
         v: m,
         top,
-        color: top ? 'var(--ink)' : st.color,
+        color: top && !fixo ? 'var(--ink)' : st.color,
       });
     });
   });
