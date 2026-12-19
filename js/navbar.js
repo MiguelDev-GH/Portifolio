@@ -39,6 +39,12 @@ addEventListener(
   () => {
     mark();
     const y = scrollY;
+    if (window.rolagemMinha) {
+      // ajuste da troca de idioma, não é a pessoa rolando
+      window.rolagemMinha = false;
+      sy = y;
+      return;
+    }
     if (Math.abs(y - sy) > 6) {
       $('header').classList.toggle('up', y > sy && y > innerHeight * 0.5);
       sy = y;

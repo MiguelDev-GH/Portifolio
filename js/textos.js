@@ -86,12 +86,28 @@ function rows() {
     })
     .join('');
 }
+// a frase do início ocupa sempre a altura do idioma mais longo, para a foto e o nome não se moverem na troca
+function reserva() {
+  const p = $('.intro p'),
+    c = p.cloneNode();
+  c.style.cssText = `position:absolute;visibility:hidden;width:max-content;max-width:min(30em,${p.parentElement.clientWidth}px)`;
+  p.parentElement.append(c);
+  const altura = [PT, EN].map((t) => {
+    c.textContent = t.intro;
+    return c.offsetHeight;
+  });
+  c.remove();
+  p.style.minHeight = Math.max(...altura) + 'px';
+}
+addEventListener('resize', reserva);
+document.fonts.ready.then(reserva);
 function render() {
   document.documentElement.lang = L ? 'en' : 'pt-BR';
   $$('[data-i]').forEach((e) => {
     const v = (L ? EN : PT)[e.dataset.i];
     e.classList.contains('code') ? setCode(e, v) : (e.textContent = v);
   });
+  reserva();
   $('#copy').setAttribute('aria-label', tr(UI.copy));
   $('#eu').setAttribute('aria-label', tr(UI.eu));
   $('#copy').title = tr(UI.copy);
@@ -295,10 +311,16 @@ function lines() {
     if (el.closest('.rv:not(.seen)') || (el.closest('.rows') && el.matches('em'))) return;
     const st = getComputedStyle(el);
     if (+st.opacity < 0.5 || st.display === 'none' || st.visibility === 'hidden') return;
-    const g = document.createRange();
-    g.selectNodeContents(el);
-    const ls = [];
-    for (const r of g.getClientRects()) {
+    // mede só os textos: a caixa de um <small> ocuparia a largura toda
+    const g = document.createRange(),
+      ls = [],
+      rets = [],
+      nos = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (nos.nextNode()) {
+      g.selectNodeContents(nos.currentNode);
+      rets.push(...g.getClientRects());
+    }
+    for (const r of rets) {
       if (r.width < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
       const c = r.top + r.height / 2,
         l = ls.find((o) => c > o.t && c < o.b);
@@ -327,6 +349,46 @@ function lines() {
   });
   return out;
 }
+// blocos que podem mudar de altura ou de lugar quando o texto muda: deslizam até a posição nova
+const BLOCOS =
+  'main h2.code,.big>p,#time li,#kit li,#term,#term .pane,#contato .wrap>*:not(h2),#contato>*:not(h2):not(.wrap)';
+function lugares() {
+  const m = new Map();
+  $$(BLOCOS).forEach((e, i) => m.set(i, { e, t: e.getBoundingClientRect().top }));
+  return m;
+}
+function trocaSuave(to, ms, curva) {
+  const raiz = document.documentElement,
+    antes = lugares(),
+    y0 = scrollY;
+  raiz.style.overflowAnchor = 'none';
+  lang(to);
+  let depois = lugares();
+  // o bloco que está no alto da tela fica parado: só o que vem depois dele se ajusta
+  let ancora = null;
+  if (y0 > innerHeight * 0.5)
+    for (const [i, o] of antes)
+      if (o.t < innerHeight * 0.45 && (ancora === null || o.t > antes.get(ancora).t)) ancora = i;
+  if (ancora !== null && depois.has(ancora)) {
+    const d = depois.get(ancora).t - antes.get(ancora).t;
+    if (Math.abs(d) > 0.5) {
+      scrollTo({ top: scrollY + d, behavior: 'instant' });
+      depois = lugares();
+    }
+  }
+  const linhas = lines(), // mede no lugar final, antes de começar a deslizar
+    desvio = new Map();
+  depois.forEach((o, i) => antes.has(i) && desvio.set(o.e, antes.get(i).t - o.t));
+  desvio.forEach((d, e) => {
+    let pai = e.parentElement;
+    while (pai && !desvio.has(pai)) pai = pai.parentElement;
+    const v = d - (pai ? desvio.get(pai) : 0);
+    if (Math.abs(v) > 0.5) e.animate({ translate: [`0 ${v}px`, '0 0'] }, { duration: ms, easing: curva });
+  });
+  raiz.style.overflowAnchor = '';
+  window.rolagemMinha = scrollY !== y0;
+  return [linhas, scrollY - y0];
+}
 async function censor() {
   censoring = true;
   const to = L ? 0 : 1,
@@ -353,9 +415,13 @@ async function censor() {
     await nap(500);
     $$('.rv').forEach((e) => e.classList.add('still'));
     document.documentElement.classList.add('swap');
-    lang(to);
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const z = lines();
+    const DESLIZA = 420,
+      CURVA = 'cubic-bezier(.45,0,.15,1)',
+      [z, rolou] = trocaSuave(to, DESLIZA, CURVA);
+    if (rolou)
+      bars.forEach(
+        (b) => b.style.position === 'absolute' && (b.style.top = parseFloat(b.style.top) + rolou + 'px'),
+      );
     bars.forEach((b, k) => {
       if (!z.has(k)) {
         b.animate({ transform: ['scaleX(1)', 'scaleX(0)'] }, { duration: 160, fill: 'both' });
@@ -370,10 +436,10 @@ async function censor() {
           { left: b.style.left, top: b.style.top, width: b.style.width, height: b.style.height },
           { left: o.x + 'px', top: o.y + 'px', width: o.w + 'px', height: o.h + 'px' },
         ],
-        { duration: 170, easing: 'ease-out', fill: 'both' },
+        { duration: DESLIZA, easing: CURVA, fill: 'both' },
       );
     });
-    await nap(230);
+    await nap(DESLIZA + 20);
     document.documentElement.classList.remove('swap');
     z.forEach((o, k) => {
       const b = bars.get(k);
