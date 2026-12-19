@@ -1,0 +1,13 @@
+{
+  "name": "assinaturas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "local": "node dev/local.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
