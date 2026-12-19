@@ -735,3 +735,7 @@
     clip-path: none;
   }
 }
+
+#tm .sai p.erro {
+  color: var(--erro);
+}

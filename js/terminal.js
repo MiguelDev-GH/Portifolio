@@ -243,6 +243,8 @@
         ['theme', t('troca claro e escuro', 'switches light and dark')],
         ['lang', t('muda para inglês', 'switches to Portuguese')],
         ['history', t('o que você já digitou', 'what you have typed')],
+        [t('assinar', 'sign'), t('assina o portfólio', 'signs the portfolio')],
+        [t('assinaturas', 'signatures'), t('quantas pessoas assinaram', 'how many people signed')],
         ['clear', t('limpa a tela', 'clears the screen')],
       ],
     ],
@@ -422,8 +424,22 @@
           bt('sudo ' + t('contratar miguel', 'hire miguel')),
       );
     },
+    async assinar() {
+      const r = window.assina && (await assina.assinar());
+      if (!r || r.estado === 'erro') semServidor();
+      else if (r.estado === 'ja') diz(t('Você já assinou esse portfólio', 'You already signed this portfolio'));
+      else diz(t('Obrigado por assinar. ', 'Thanks for signing. ') + assina.texto(r.total));
+      fim();
+    },
+    async assinaturas() {
+      const n = window.assina ? await assina.total() : null;
+      n === null ? semServidor() : diz(assina.texto(n));
+      fim();
+    },
     exit: fecha,
   };
+  const semServidor = () =>
+    diz(t('Não consegui falar com o servidor agora', "Couldn't reach the server right now"), 'erro');
   const APE = {
     ajuda: 'help',
     '?': 'help',
@@ -438,6 +454,8 @@
     idioma: 'lang',
     neofetch: 'fastfetch',
     abrir: 'open',
+    sign: 'assinar',
+    signatures: 'assinaturas',
     less: 'cat',
     more: 'cat',
     bat: 'cat',
