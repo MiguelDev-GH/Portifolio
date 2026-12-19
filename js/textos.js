@@ -118,6 +118,7 @@ function render() {
   termText();
   measure();
   window.indicaFaixa && indicaFaixa();
+  window.assinaTexto && assinaTexto();
   $('#time').innerHTML = TIME.map(
     ([d, a, b, agora]) =>
       `<li${agora ? ' class="agora"' : ''}><time>${L ? d.replace(/^[a-z]+/, (m) => MONTH[m]) : d}</time><div>${tr(a)}<small>${tr(b)}</small></div></li>`,
@@ -305,7 +306,7 @@ function lines() {
   // linhas de texto traduzível que estão na tela agora
   const out = new Map();
   $$(
-    '[data-i],#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
+    '[data-i],#assinar .msg,#assinar .lbl,#assinar .cnt,#treeh,#arth,#flowh,#tree button span,#dname,#dlead,#dfacts dt,#dfacts dd,#tour,#msg,#time div,#kit h3,#kit p',
   ).forEach((el, n) => {
     if (menu.classList.contains('abre') && !el.closest('#menu')) return;
     if (el.closest('.rv:not(.seen)') || (el.closest('.rows') && el.matches('em'))) return;

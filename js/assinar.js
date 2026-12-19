@@ -1,0 +1,127 @@
+// ---------- assinaturas: o botão vira a palavra "Assinado", e o total vem do Redis pela API em api/ ----------
+{
+  // endereço do Worker; vazio deixa a seção escondida. Para testar com a API local: localStorage.assinaApi = 'http://localhost:8787'
+  const API_PADRAO = '';
+  const TX = {
+    btn: ['Assinar', 'Sign'],
+    sig: ['Assinado', 'Signed'],
+    rotulo: ['Assinar o portfólio', 'Sign the portfolio'],
+    rotuloJa: ['Você já assinou', 'You already signed'],
+    ja: ['Você já assinou esse portfólio', 'You already signed this portfolio'],
+    erro: ['Tente de novo', 'Try again'],
+    zero: ['Ainda sem assinaturas', 'No signatures yet'],
+  };
+  const guarda = {
+    ler: (k) => {
+      try {
+        return localStorage.getItem(k);
+      } catch (e) {
+        return null;
+      }
+    },
+    por: (k, v) => {
+      try {
+        localStorage.setItem(k, v);
+      } catch (e) {}
+    },
+  };
+  const API = guarda.ler('assinaApi') || API_PADRAO;
+  const sec = $('#assinar'),
+    area = sec.querySelector('.area'),
+    msg = sec.querySelector('.msg'),
+    cnt = sec.querySelector('.cnt');
+  let total = null,
+    ocupado = false,
+    aviso = null,
+    tMsg;
+
+  const texto = (n) =>
+    n === 0
+      ? tr(TX.zero)
+      : L
+        ? `${n} ${n === 1 ? 'person' : 'people'} signed this portfolio`
+        : `${n} ${n === 1 ? 'pessoa assinou' : 'pessoas assinaram'} este portfólio`;
+
+  async function pede(metodo, rota) {
+    if (!API) throw new Error('sem API');
+    const r = await fetch(API + rota, { method: metodo, signal: AbortSignal.timeout(5000) });
+    const dados = await r.json().catch(() => ({}));
+    return { status: r.status, dados };
+  }
+
+  function mostra(chave, erro = false) {
+    clearTimeout(tMsg);
+    aviso = chave;
+    msg.textContent = tr(TX[chave]);
+    msg.classList.toggle('erro', erro);
+    msg.classList.add('ve');
+    tMsg = setTimeout(() => {
+      msg.classList.remove('ve');
+      aviso = null;
+    }, 4000);
+  }
+
+  function pinta() {
+    const feito = area.classList.contains('feito');
+    area.querySelector('.lbl').textContent = tr(TX.btn);
+    area.querySelector('.sig').textContent = tr(TX.sig);
+    area.setAttribute('aria-label', tr(feito ? TX.rotuloJa : TX.rotulo));
+    area.setAttribute('aria-disabled', feito);
+    cnt.textContent = total === null ? '' : texto(total);
+    if (aviso) msg.textContent = tr(TX[aviso]);
+  }
+
+  function assinado(animar) {
+    area.classList.toggle('ja', !animar || calm);
+    area.classList.add('feito');
+    guarda.por('assinou', '1');
+    pinta();
+  }
+
+  // o mesmo fluxo serve para o botão e para o comando do terminal
+  async function assinar() {
+    if (area.classList.contains('feito')) {
+      mostra('ja');
+      return { estado: 'ja', total };
+    }
+    if (ocupado) return { estado: 'erro', total };
+    ocupado = true;
+    area.classList.add('ocupado');
+    try {
+      const { status, dados } = await pede('POST', '/assinar');
+      if (status !== 200) throw new Error(status);
+      total = Number(dados.total) || 0;
+      assinado(true);
+      if (!dados.novo) mostra('ja');
+      return { estado: dados.novo ? 'novo' : 'ja', total };
+    } catch (e) {
+      mostra('erro', true);
+      return { estado: 'erro', total };
+    } finally {
+      ocupado = false;
+      area.classList.remove('ocupado');
+    }
+  }
+
+  async function lerTotal() {
+    try {
+      const { status, dados } = await pede('GET', '/total');
+      if (status !== 200) return null;
+      total = Number(dados.total) || 0;
+      pinta();
+      return total;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  area.addEventListener('click', assinar);
+  window.assina = { assinar, total: lerTotal, texto };
+  window.assinaTexto = pinta;
+
+  if (guarda.ler('assinou')) assinado(false);
+  pinta();
+  lerTotal().then((n) => {
+    if (n !== null) sec.hidden = false;
+  });
+}

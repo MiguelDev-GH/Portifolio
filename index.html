@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Nunito&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Special+Gothic+Expanded+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Allura&family=Nunito&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Special+Gothic+Expanded+One&display=swap">
 <!-- a ordem dos arquivos importa -->
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/terminal.css">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/tecnologias.css">
 <link rel="stylesheet" href="css/contato.css">
 <link rel="stylesheet" href="css/diagrama.css">
+<link rel="stylesheet" href="css/assinar.css">
 </head>
 <body>
 
@@ -115,10 +116,17 @@ try{if(localStorage.getItem('mode')==='light')document.documentElement.dataset.m
 </div>
 <p class="foot" data-i="foot">Miguel Chagas Maciel, Brasília, DF</p>
 </div></section>
+
+<section id="assinar" class="assina" hidden aria-label="Assinaturas"><div class="palco">
+<p class="msg" role="status"></p>
+<button type="button" class="area"><span class="forma" aria-hidden="true"></span><span class="lbl">Assinar</span><span class="sig" aria-hidden="true">Assinado</span></button>
+<p class="cnt" aria-live="polite"></p>
+</div></section>
 </main>
 
 <script src="js/conteudo.js"></script>
 <script src="js/textos.js"></script>
+<script src="js/assinar.js"></script>
 <script src="js/projetos.js"></script>
 <script src="js/navbar.js"></script>
 <script src="js/ponteiro.js"></script>

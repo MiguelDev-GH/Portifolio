@@ -1,0 +1,121 @@
+/* a seção é uma janela: o palco fica fixo na tela e só aparece onde a seção está, como se estivesse no fundo do site */
+.assina {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  clip-path: inset(0);
+}
+.palco {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+.assina .msg {
+  min-height: 1.5em;
+  font: 400 15px/1.5 var(--ui);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.assina .msg.ve {
+  opacity: 1;
+}
+.assina .msg.erro {
+  color: var(--erro);
+}
+/* o botão: uma pílula que se achata em linha, e a palavra é escrita em cima */
+.assina .area {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  height: 120px;
+  border-radius: 999px;
+}
+.assina .area:focus-visible {
+  outline-offset: 0;
+  border-radius: 24px;
+}
+.forma {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 150px;
+  height: 50px;
+  translate: -50% 0;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition:
+    width 0.55s cubic-bezier(0.6, 0, 0.2, 1),
+    height 0.55s cubic-bezier(0.6, 0, 0.2, 1) 0.1s,
+    border-radius 0.4s 0.15s,
+    border-color 0.5s 0.9s,
+    background 0.25s;
+}
+.assina .area:not(.feito):hover .forma {
+  background: var(--face);
+}
+.assina .lbl {
+  position: absolute;
+  inset: auto 0 43px;
+  font: 500 16px/24px var(--ui);
+  color: var(--ink);
+  transition:
+    opacity 0.2s,
+    letter-spacing 0.3s;
+}
+.assina .area.ocupado .lbl {
+  opacity: 0.45;
+}
+.assina .sig {
+  position: absolute;
+  inset: auto -40px 28px;
+  font: 400 clamp(56px, 8vw, 76px)/1 'Allura', cursive;
+  color: var(--ink);
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, #000 46%, transparent 54%);
+  mask-image: linear-gradient(90deg, #000 46%, transparent 54%);
+  -webkit-mask-size: 230% 100%;
+  mask-size: 230% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+.feito .forma {
+  width: 260px;
+  height: 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  border-color: var(--edge);
+}
+.feito .lbl {
+  opacity: 0;
+  letter-spacing: 4px;
+}
+.feito .sig {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: escreve 1.5s cubic-bezier(0.5, 0.1, 0.35, 1) 0.55s backwards;
+}
+/* quem volta já tendo assinado (ou trocou o idioma) vê a assinatura pronta, sem animação */
+.ja .forma,
+.ja .lbl {
+  transition: none;
+}
+.ja .sig {
+  animation: none;
+}
+@keyframes escreve {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+.assina .cnt {
+  min-height: 1.4em;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--soft);
+}

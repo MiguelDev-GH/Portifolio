@@ -20,6 +20,7 @@
   --foot: #151515;
   --pill: rgba(38, 38, 38, 0.62);
   --drop: rgba(0, 0, 0, 0.6);
+  --erro: #ff7a7a;
   --show: 'Special Gothic Expanded One', 'Arial Black', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --ui: 'IBM Plex Sans', system-ui, sans-serif;
@@ -47,6 +48,7 @@
   --foot: #f3f3f3;
   --pill: rgba(255, 255, 255, 0.72);
   --drop: rgba(0, 0, 0, 0.16);
+  --erro: #c62828;
 }
 #vira {
   position: fixed;
