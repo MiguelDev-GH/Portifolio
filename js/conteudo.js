@@ -177,7 +177,7 @@ const PROJECTS = [
     id: 'react-generator',
     lang: 'Python',
     kind: 'soft',
-    name: 'React Project Generator',
+    name: 'React Generator',
     short: ['Gera e publica um app React a partir de um pedido.', 'Generates and deploys a React app from one request.'],
     lead: [
       'A pessoa descreve o que quer e um modelo de IA, local ou na nuvem, escreve a interface em React com Tailwind. O app já sai ligado a um banco no Supabase e é publicado no Surge com um único comando.',
