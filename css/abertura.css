@@ -1,3 +1,10 @@
+/* durante a abertura a página não rola; o espaço da barra fica reservado para nada pular quando ela aparece */
+html {
+  scrollbar-gutter: stable;
+}
+html.trava {
+  overflow: hidden;
+}
 #veil {
   position: fixed;
   inset: 0;

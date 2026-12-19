@@ -54,6 +54,7 @@ function iris(el, cx, cy, ms, end) {
       over = false,
       M;
     veil.style.animation = 'none';
+    document.documentElement.classList.add('trava'); // sem barra de rolagem até a abertura acabar
     try {
       history.scrollRestoration = 'manual';
     } catch (e) {}
@@ -62,7 +63,7 @@ function iris(el, cx, cy, ms, end) {
       if (over) return;
       over = true;
       window.dropsWait = 0;
-      document.documentElement.classList.remove('pre');
+      document.documentElement.classList.remove('pre', 'trava');
       veil.remove();
       palco.style.translate = '';
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
