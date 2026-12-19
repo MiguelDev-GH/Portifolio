@@ -52,7 +52,7 @@ function lista() {
             .map(([p, i], j) => {
               const fim = j === l.length - 1,
                 ab = i === aberto;
-              return `<div class="proj${fim ? ' fim' : ''}${ab ? ' aberto' : ''}" id="projeto-${p.id}"><button type="button" class="linha" data-p="${i}" aria-expanded="${ab}" aria-controls="corpo-${p.id}"><i aria-hidden="true">${fim ? '└─' : '├─'}</i><b>${slug(i)}</b>${p.draft ? `<em class="tag">${tr(UI.andamento)}</em>` : ''}<span class="frase">${escP(tr(p.short))}</span><span class="lang">${p.lang || ''}</span></button><div class="corpo" id="corpo-${p.id}"${ab ? '' : ' hidden'}>${corpo(p)}</div></div>`;
+              return `<div class="proj${fim ? ' fim' : ''}${ab ? ' aberto' : ''}" id="projeto-${p.id}"><button type="button" class="linha" data-p="${i}" aria-expanded="${ab}" aria-controls="corpo-${p.id}"><i aria-hidden="true">${fim ? '└─' : '├─'}</i><span class="nome"><b>${slug(i)}</b>${p.draft ? `<em class="tag">${tr(UI.andamento)}</em>` : ''}</span><span class="frase">${escP(tr(p.short))}</span><span class="lang">${p.lang || ''}</span></button><div class="corpo" id="corpo-${p.id}"${ab ? '' : ' hidden'}>${corpo(p)}</div></div>`;
             })
             .join('')
         );
@@ -105,7 +105,7 @@ window.fotosHTML = (p) =>
     ? `<div class="fotos-pe"><div class="fotos" role="group" aria-label="${tr(UI.fotos)} ${escP(tr(p.name))}">${p.fotos
         .map(
           (f, k) =>
-            `<button type="button" class="foto" data-f="${k}" aria-label="${tr(UI.ampliar)}"><img src="${f.src}" alt="${escP(f.alt ? tr(f.alt) : tr(p.name))}" loading="lazy" decoding="async"></button>`,
+            `<button type="button" class="foto" data-f="${k}" aria-label="${tr(UI.ampliar)}"><img src="${f.src || f}" alt="${escP(f.alt ? tr(f.alt) : tr(p.name))}" loading="lazy" decoding="async"></button>`,
         )
         .join('')}</div><span class="barra" aria-hidden="true"></span></div>`
     : '';

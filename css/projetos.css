@@ -75,16 +75,19 @@
   font-style: normal;
   color: var(--dim);
 }
-.plist .linha b {
+/* nome e etiqueta lado a lado; se não couberem, a etiqueta desce */
+.plist .linha .nome {
   grid-area: nome;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.plist .linha b {
   font-weight: 500;
   color: var(--ink);
 }
 .plist .linha .tag {
-  grid-area: nome;
-  justify-self: end;
-  align-self: center;
-  margin-left: 8px;
   padding: 0 6px;
   border: 1px solid var(--line);
   border-radius: 99px;
@@ -178,12 +181,6 @@
     grid-template-areas: 'galho nome lang' '. frase frase';
     gap: 2px 8px;
     padding: 10px 4px;
-  }
-  .plist .linha .tag {
-    grid-area: lang;
-  }
-  .plist .linha:has(.tag) .lang {
-    display: none;
   }
   .plist .linha .frase {
     font-size: 15px;

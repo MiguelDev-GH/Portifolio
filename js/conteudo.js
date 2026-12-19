@@ -1,7 +1,7 @@
 // ---------- conteúdo ----------
 // Para trocar um projeto, edite só este bloco. Cada texto é [português, inglês].
 // lang: linguagem principal, mostrada na lista. draft: 1 marca como "em andamento".
-// fotos (opcional): [{ src: 'img/projetos/<id>/1.webp', alt: ['…', '…'] }], de qualquer tamanho.
+// fotos (opcional): ['img/projetos/<id>/1.webp', …] ou [{ src, alt: ['…', '…'] }], de qualquer tamanho.
 // nodes/edges (opcional): diagrama usado só no modo terminal.
 const PROJECTS = [
   {
