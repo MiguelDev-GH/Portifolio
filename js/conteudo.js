@@ -285,6 +285,7 @@ const UI = {
   next: ['Próximo projeto', 'Next project'],
   draft: ['rascunho', 'draft'],
   copy: ['Copiar e-mail', 'Copy email'],
+  eu: ['Foto de Miguel. Ative para vê-lo falando', 'Photo of Miguel. Activate to see him talking'],
   copied: ['E-mail copiado', 'Email copied'],
   fail: ['Selecione o e-mail acima para copiar', 'Select the email above to copy it'],
   close: ['Fechar', 'Close'],

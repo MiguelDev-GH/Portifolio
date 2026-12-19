@@ -27,6 +27,7 @@ Depois acesse http://localhost:8000. Com dois cliques no `index.html` o site tam
 | Abertura | `js/abertura.js` e `css/abertura.css` |
 | Relevo do fundo | `js/relevo.js` |
 | Nome com os símbolos | `js/nome.js` |
+| Retrato em ASCII (tamanho das letras, tempos) | `js/foto.js`, com as fotos em `js/fotos.js` |
 | Linhas do mouse e pulso do clique | `js/ponteiro.js` |
 
 A ordem dos arquivos CSS e JS no `index.html` importa: cada um usa o que veio antes.

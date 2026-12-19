@@ -93,6 +93,7 @@ function render() {
     e.classList.contains('code') ? setCode(e, v) : (e.textContent = v);
   });
   $('#copy').setAttribute('aria-label', tr(UI.copy));
+  $('#eu').setAttribute('aria-label', tr(UI.eu));
   $('#copy').title = tr(UI.copy);
   $('#lang').setAttribute('aria-checked', !!L);
   $('#lang').setAttribute('aria-label', L ? 'English' : 'Inglês');

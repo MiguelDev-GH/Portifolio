@@ -5,21 +5,50 @@
   overflow: hidden;
   background: radial-gradient(60% 46% at 50% -6%, var(--glow), var(--bg) 100%);
 }
-.hero canvas {
+#lens {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
-.hero h1 {
+.capa {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 44%;
-  transform: translateY(-50%);
+  inset: 72px 0 clamp(84px, 14svh, 130px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3svh, 30px);
+}
+#eu {
+  --f: clamp(150px, 36svh, 360px);
+  position: relative;
+  flex: none;
+  width: var(--f);
+  height: var(--f);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#eu canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  pointer-events: none;
+}
+.vira #eu {
+  z-index: 61;
+}
+.hero h1 {
+  align-self: stretch;
   text-align: center;
-  font: 400 min(12.4vw, 30svh, 190px)/0.9 var(--show);
+  font: 400 min(12.4vw, 23svh, 180px)/0.9 var(--show);
 }
 .hero h1 span {
   display: block;
@@ -68,11 +97,18 @@
     flex-direction: column;
     justify-content: flex-end;
   }
+  .capa {
+    position: static;
+    flex: 1;
+    padding-top: 72px;
+    gap: clamp(20px, 4.5svh, 44px);
+  }
+  #eu {
+    --f: min(66vw, 35svh);
+  }
   .hero h1 {
     --w: min(74vw, 46svh);
-    position: static;
-    transform: none;
-    margin: 0 20px clamp(44px, 16svh, 150px);
+    margin: 0 20px;
     text-align: left;
     line-height: 0.8;
   }
