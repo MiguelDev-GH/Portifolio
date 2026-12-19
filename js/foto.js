@@ -1,7 +1,7 @@
 // ---------- retrato em ASCII colorido: sério; com o mouse em cima, clique ou toque, fala por um instante e volta ----------
 // Cada ação mostra uma das duas fotos falando; a próxima ação mostra a outra.
 // Ajustes rápidos: largura da letra (px) e tempos (ms): quanto a foto fica, espalhamento e embaralho da troca.
-const FOTO = { letra: 3.2, fica: 2500, espalha: 260, embaralha: 140 };
+const FOTO = { letra: 3.2, fica: 2000, espalha: 260, embaralha: 140 };
 {
   const bt = $('#eu'),
     cv = bt.querySelector('canvas'),
@@ -135,13 +135,13 @@ const FOTO = { letra: 3.2, fica: 2500, espalha: 260, embaralha: 140 };
         }
       }
       if (id === NADA) continue;
-      // a borda se desfaz em letras soltas e, enquanto fala, vibra como uma onda de som
+      // a borda se desfaz em letras soltas e, enquanto fala, ondula de leve
       const a = ang[k],
         onda =
           voz *
-          (0.05 * Math.sin(a * 7 + s * 13) +
-            0.04 * Math.sin(a * 12 - s * 17) +
-            0.035 * Math.sin(a * 3 + s * 9)),
+          (0.018 * Math.sin(a * 5 + s * 4.5) +
+            0.01 * Math.sin(a * 8 - s * 5.5) +
+            0.016 * Math.sin(a * 3 + s * 3)),
         r = raio[k] - onda;
       if (r > 1.0 - 0.17 * sorte[k] * sorte[k]) continue;
       const solta = r > 0.9 - 0.06 * sorte[k],
@@ -192,8 +192,8 @@ const FOTO = { letra: 3.2, fica: 2500, espalha: 260, embaralha: 140 };
     const dt = Math.min(0.1, (agora - antes) / 1000);
     antes = agora;
     if (falando && agora > ate) para();
-    const alvo = falando && !calm ? 0.55 + 0.45 * Math.abs(Math.sin(agora / 170) * Math.sin(agora / 390)) : 0;
-    voz += (alvo - voz) * (1 - Math.exp(-dt * 9));
+    const alvo = falando && !calm ? 0.8 + 0.2 * Math.sin(agora / 420) : 0;
+    voz += (alvo - voz) * (1 - Math.exp(-dt * 4));
     pinta(agora);
     if (falando || voz > 0.01 || hora.some((h) => h)) depois(0);
     else if (!calm) depois(130);
