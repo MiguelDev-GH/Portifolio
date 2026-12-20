@@ -43,13 +43,13 @@
 }
 #fotos .fila button {
   position: relative;
+  cursor: pointer;
   flex: none;
   height: 100%;
   padding: 0;
   border: 1px solid var(--edge);
   background: var(--bg);
   overflow: hidden;
-  cursor: zoom-in;
   transition: border-color 0.2s;
 }
 #fotos .fila button:hover,
@@ -67,7 +67,7 @@
 #fotos button:focus-visible img {
   filter: none;
 }
-.q canvas,
+#fotoG .q canvas,
 #fotos .fila canvas {
   position: absolute;
   inset: 0;
@@ -90,75 +90,67 @@
   }
 }
 
-/* foto aberta em tamanho maior */
-#vfoto {
-  max-width: none;
-  max-height: none;
-  width: 100%;
-  height: 100%;
+/* foto no lugar do desenho */
+#fotoG {
+  position: absolute;
+  inset: 8px 8px calc(8px + var(--fh));
   margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
-#vfoto[open] {
-  display: grid;
-  place-items: center;
+#fotoG[hidden] {
+  display: none;
 }
-#vfoto::backdrop {
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
+#art.vendo canvas#ascii {
+  visibility: hidden;
 }
-#vfoto figure {
-  margin: 0;
-  display: grid;
-  gap: 12px;
-  justify-items: center;
-}
-#vfoto .q {
+#fotoG .q {
   position: relative;
   display: block;
+  flex: none;
   border: 1px solid var(--edge);
-  line-height: 0;
+  overflow: hidden;
 }
-#vfoto img {
+#fotoG img {
   display: block;
-  max-width: min(88vw, 1100px);
-  max-height: 76vh;
+  width: 100%;
+  height: 100%;
 }
-#vfoto figcaption {
-  font: 400 14px/1.4 var(--mono);
+#fotoG figcaption {
+  flex: none;
+  max-width: 100%;
+  font: 400 12px/1.3 var(--mono);
   color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-#vfoto button {
-  position: fixed;
+#fotoG .volta {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  font: 400 20px/1 var(--mono);
+  font: 400 18px/1 var(--mono);
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--edge);
 }
-#vfoto button:hover,
-#vfoto button:focus-visible {
+#fotoG .volta:hover,
+#fotoG .volta:focus-visible {
   border-color: var(--ink);
 }
-#vfoto .fx {
-  top: 16px;
-  right: 16px;
+#fotos .fila button[aria-pressed='true'] {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -3px;
 }
-#vfoto .ir {
-  top: 50%;
-  left: 16px;
-  transform: translateY(-50%);
-}
-#vfoto .ir[data-v='1'] {
-  left: auto;
-  right: 16px;
-}
-#vfoto.um .ir {
-  display: none;
+#fotos .fila button[aria-pressed='true'] img {
+  filter: none;
 }

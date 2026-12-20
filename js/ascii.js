@@ -406,7 +406,7 @@ window.fazAscii = (cv, qual) => {
   };
   function loop(now) {
     if (!vis) return;
-    if (now - last > 38 && !window.modoTTY) {
+    if (now - last > 38 && !window.modoTTY && !window.fotoNoLugar) {
       last = now;
       draw(now);
     }
