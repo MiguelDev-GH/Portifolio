@@ -60,14 +60,19 @@
   display: block;
   height: 100%;
   width: auto;
+}
+/* a letra recebe o mesmo filtro da foto, para ter a cor do que está atrás dela */
+#fotos img,
+#fotos .fila canvas {
   filter: grayscale(0.6) contrast(1.05);
   transition: filter 0.35s;
 }
-#fotos button:hover img,
-#fotos button:focus-visible img {
+#fotos button:hover :is(img, canvas),
+#fotos button:focus-visible :is(img, canvas) {
   filter: none;
 }
 #fotoG .q canvas,
+#fotoZ .q canvas,
 #fotos .fila canvas {
   position: absolute;
   inset: 0;
@@ -91,6 +96,12 @@
 }
 
 /* foto no lugar do desenho */
+:root {
+  --sombra: rgba(0, 0, 0, 0.55);
+}
+[data-mode='light'] {
+  --sombra: rgba(0, 0, 0, 0.25);
+}
 #fotoG {
   position: absolute;
   inset: 8px 8px calc(8px + var(--fh));
@@ -107,14 +118,23 @@
 #art.vendo canvas#ascii {
   visibility: hidden;
 }
-#fotoG .q {
+#fotoG .q,
+#fotoZ .q {
   position: relative;
   display: block;
-  flex: none;
+  padding: 0;
   border: 1px solid var(--edge);
+  background: var(--bg);
   overflow: hidden;
+  box-shadow: calc(var(--gx, 0) * -14px) calc(var(--gy, 0) * -14px + 14px) 36px var(--sombra);
+  will-change: transform;
 }
-#fotoG img {
+#fotoG .q {
+  flex: none;
+  cursor: zoom-in;
+}
+#fotoG img,
+#fotoZ img {
   display: block;
   width: 100%;
   height: 100%;
@@ -128,10 +148,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#fotoG .volta {
+#fotoG > button:not(.q),
+#fotoZ > button {
   position: absolute;
-  top: 0;
-  right: 0;
   display: grid;
   place-items: center;
   width: 32px;
@@ -141,16 +160,131 @@
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--edge);
+  transition: border-color 0.2s, opacity 0.4s;
 }
-#fotoG .volta:hover,
-#fotoG .volta:focus-visible {
+#fotoG > button:not(.q):hover,
+#fotoG > button:not(.q):focus-visible,
+#fotoZ > button:hover,
+#fotoZ > button:focus-visible {
   border-color: var(--ink);
+}
+#fotoG .volta {
+  top: 0;
+  right: 0;
+}
+#fotoG .ir {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+#fotoG .ir[data-v='1'] {
+  left: auto;
+  right: 0;
+}
+:is(#fotoG, #fotoZ).um .ir {
+  display: none;
 }
 #fotos .fila button[aria-pressed='true'] {
   border-color: var(--ink);
   outline: 1px solid var(--ink);
   outline-offset: -3px;
 }
-#fotos .fila button[aria-pressed='true'] img {
+#fotos .fila button[aria-pressed='true'] :is(img, canvas) {
   filter: none;
+}
+
+/* foto ampliada no meio da tela, com o resto escurecido */
+#fotoZ {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: var(--ink);
+}
+#fotoZ::backdrop {
+  background: transparent;
+}
+#fotoZ .esc {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-mode='light'] #fotoZ .esc {
+  background: rgba(0, 0, 0, 0.6);
+}
+#fotoZ figure {
+  position: absolute;
+  margin: 0;
+}
+#fotoZ .voo {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+}
+#fotoZ .q {
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+#fotoZ figcaption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 14px;
+  text-align: center;
+  font: 400 14px/1.4 var(--mono);
+  color: #e6e6e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#fotoZ figcaption,
+#fotoZ > button {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#fotoZ.on .esc,
+#fotoZ.on figcaption,
+#fotoZ.on > button {
+  opacity: 1;
+}
+#fotoZ > button {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+#fotoZ .fx {
+  top: 16px;
+  right: 16px;
+}
+#fotoZ .ir {
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+}
+#fotoZ .ir[data-v='1'] {
+  left: auto;
+  right: 24px;
+}
+@media (max-width: 700px) {
+  #fotoZ .ir {
+    top: auto;
+    bottom: 20px;
+    left: calc(50% - 56px);
+    transform: none;
+  }
+  #fotoZ .ir[data-v='1'] {
+    left: calc(50% + 12px);
+    right: auto;
+  }
 }

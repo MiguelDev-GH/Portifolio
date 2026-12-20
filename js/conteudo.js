@@ -270,8 +270,8 @@ const PROJECTS = [
     name: ['Exemplo com fotos', 'Photo example'],
     short: ['Modelo de projeto com fotos de eventos.', 'Template for a project with event photos.'],
     lead: [
-      'Este projeto é só um modelo. Quando um projeto tem fotos, elas aparecem em fila embaixo do desenho ASCII, da esquerda para a direita, com letras ASCII aparecendo e sumindo por cima. Clique em uma foto para ela tomar o lugar do desenho.',
-      'This project is just a template. When a project has photos, they show up in a row under the ASCII drawing, left to right, with ASCII letters flickering in and out over them. Click a photo to put it in place of the drawing.',
+      'Este projeto é só um modelo. Quando um projeto tem fotos, elas aparecem em fila embaixo do desenho ASCII, da esquerda para a direita, com letras ASCII aparecendo e sumindo por cima. Clique em uma foto para ela tomar o lugar do desenho e clique de novo para ampliar.',
+      'This project is just a template. When a project has photos, they show up in a row under the ASCII drawing, left to right, with ASCII letters flickering in and out over them. Click a photo to put it in place of the drawing, then click it again to enlarge it.',
     ],
     role: ['Modelo', 'Template'],
     stack: 'HTML, CSS, JavaScript',
@@ -463,6 +463,9 @@ const UI = {
   fotos: ['fotos/', 'photos/'],
   foto: ['Ver foto', 'View photo'],
   volta: ['Voltar ao desenho', 'Back to the drawing'],
+  amplia: ['Ampliar foto', 'Enlarge photo'],
+  fotoAnt: ['Foto anterior', 'Previous photo'],
+  fotoProx: ['Próxima foto', 'Next photo'],
   eyes: ['Prepare seus olhos', 'Prepare your eyes'],
   modeL: [
     ['Usar modo claro', 'Use light mode'],
