@@ -1,0 +1,164 @@
+/* ---------- fotos do projeto: fila embaixo do desenho ASCII ---------- */
+#art.comfotos {
+  --fh: 118px;
+  min-height: 420px;
+}
+#art.comfotos canvas#ascii {
+  height: calc(100% - 16px - var(--fh));
+}
+#fotos {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: calc(var(--fh) - 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px dashed var(--edge);
+  padding-top: 8px;
+}
+#fotos[hidden] {
+  display: none;
+}
+#fotos .fh {
+  margin: 0;
+  font: 400 12px/1 var(--mono);
+  color: var(--dim);
+}
+#fotos .fh b {
+  font-weight: 400;
+  color: var(--soft);
+}
+#fotos .fila {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+}
+#fotos .fila button {
+  position: relative;
+  flex: none;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color 0.2s;
+}
+#fotos .fila button:hover,
+#fotos .fila button:focus-visible {
+  border-color: var(--ink);
+}
+#fotos img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: grayscale(0.6) contrast(1.05);
+  transition: filter 0.35s;
+}
+#fotos button:hover img,
+#fotos button:focus-visible img {
+  filter: none;
+}
+.q canvas,
+#fotos .fila canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  .tui:has(#art.comfotos) {
+    grid-template-rows: 420px auto auto auto;
+  }
+}
+@media (max-width: 700px) {
+  .tui:has(#art.comfotos) {
+    grid-template-rows: auto 360px auto auto auto;
+  }
+  #art.comfotos {
+    --fh: 104px;
+    min-height: 0;
+  }
+}
+
+/* foto aberta em tamanho maior */
+#vfoto {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+#vfoto[open] {
+  display: grid;
+  place-items: center;
+}
+#vfoto::backdrop {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+#vfoto figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+#vfoto .q {
+  position: relative;
+  display: block;
+  border: 1px solid var(--edge);
+  line-height: 0;
+}
+#vfoto img {
+  display: block;
+  max-width: min(88vw, 1100px);
+  max-height: 76vh;
+}
+#vfoto figcaption {
+  font: 400 14px/1.4 var(--mono);
+  color: var(--soft);
+}
+#vfoto button {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: 400 20px/1 var(--mono);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--edge);
+}
+#vfoto button:hover,
+#vfoto button:focus-visible {
+  border-color: var(--ink);
+}
+#vfoto .fx {
+  top: 16px;
+  right: 16px;
+}
+#vfoto .ir {
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+}
+#vfoto .ir[data-v='1'] {
+  left: auto;
+  right: 16px;
+}
+#vfoto.um .ir {
+  display: none;
+}

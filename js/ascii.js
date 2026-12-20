@@ -198,6 +198,22 @@ window.fazAscii = (cv, qual) => {
       c.bezierCurveTo(hx + 8, hy - 22, hx + 22, hy - 4, hx, hy + 10);
       c.fill();
     },
+    'exemplo-fotos'(t) {
+      // câmera com o flash disparando de tempos em tempos
+      const f = t % 2.6,
+        fl = f < 0.35 ? 1 - f / 0.35 : 0;
+      box(20, 62, 160, 104, 0.55);
+      box(62, 46, 56, 20, 0.55);
+      box(140, 52, 26, 12, 0.35 + 0.65 * fl);
+      disc(100, 114, 40, 0.05);
+      ring(100, 114, 40, 8, 0.9);
+      disc(100, 114, 22, 0.3 + 0.5 * fl);
+      disc(90, 104, 6, 1);
+      if (fl) for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * TAU;
+        path([[153 + Math.cos(a) * 14, 58 + Math.sin(a) * 14], [153 + Math.cos(a) * (18 + 26 * fl), 58 + Math.sin(a) * (18 + 26 * fl)]], 4, fl);
+      }
+    },
     robo(t) {
       const d = (t * 46) % 40,
         b = Math.sin(t * 9) * 0.6;

@@ -2,6 +2,8 @@
 // Para trocar um projeto, edite só este bloco. Cada texto é [português, inglês].
 // lang: linguagem principal. draft: 1 marca como "em andamento".
 // nodes: [id, coluna, linha (0 a 1), título, subtítulo] do diagrama; edges: 'de-para'.
+// fotos (opcional): [caminho, [legenda pt, legenda en]]. Aparecem em fila embaixo do desenho ASCII;
+// coloque os arquivos em img/projetos/<id>/. Projetos sem fotos simplesmente não mostram a fila.
 const PROJECTS = [
   {
     id: 'omni',
@@ -260,6 +262,36 @@ const PROJECTS = [
     edges: ['jov-app', 'app-bot', 'bot-apo', 'bot-ctt'],
   },
   {
+    // modelo: mostra como fica um projeto com fotos. Apague este bloco quando não precisar mais.
+    id: 'exemplo-fotos',
+    lang: 'JavaScript',
+    kind: 'soft',
+    draft: 1,
+    name: ['Exemplo com fotos', 'Photo example'],
+    short: ['Modelo de projeto com fotos de eventos.', 'Template for a project with event photos.'],
+    lead: [
+      'Este projeto é só um modelo. Quando um projeto tem fotos, elas aparecem em fila embaixo do desenho ASCII, da esquerda para a direita, com pequenos pulsos de ASCII passando por cima. Clique em uma foto para ver em tamanho maior.',
+      'This project is just a template. When a project has photos, they show up in a row under the ASCII drawing, left to right, with small ASCII pulses passing over them. Click a photo to see it larger.',
+    ],
+    role: ['Modelo', 'Template'],
+    stack: 'HTML, CSS, JavaScript',
+    links: [],
+    fotos: [
+      ['img/projetos/exemplo/1.jpg', ['Abertura do evento', 'Event opening']],
+      ['img/projetos/exemplo/2.jpg', ['Equipe no palco', 'Team on stage']],
+      ['img/projetos/exemplo/3.jpg', ['Apresentação do projeto', 'Project pitch']],
+      ['img/projetos/exemplo/4.jpg', ['Bancada de testes', 'Test bench']],
+      ['img/projetos/exemplo/5.jpg', ['Premiação', 'Awards']],
+    ],
+    nodes: [
+      ['ev', 0, 0.5, ['Evento', 'Event'], ['fotos', 'photos']],
+      ['pa', 1, 0.5, ['Pasta', 'Folder'], 'img/projetos/'],
+      ['cj', 2, 0.5, ['Conteúdo', 'Content'], 'fotos: [...]'],
+      ['fx', 3, 0.5, ['Fila de fotos', 'Photo row'], ['pulsos ASCII', 'ASCII pulses']],
+    ],
+    edges: ['ev-pa', 'pa-cj', 'cj-fx'],
+  },
+  {
     id: 'robo',
     lang: 'C++',
     kind: 'hard',
@@ -428,6 +460,10 @@ const UI = {
   copied: ['E-mail copiado', 'Email copied'],
   fail: ['Selecione o e-mail acima para copiar', 'Select the email above to copy it'],
   close: ['Fechar', 'Close'],
+  fotos: ['fotos/', 'photos/'],
+  foto: ['Ver foto', 'View photo'],
+  fotoAnt: ['Foto anterior', 'Previous photo'],
+  fotoProx: ['Próxima foto', 'Next photo'],
   eyes: ['Prepare seus olhos', 'Prepare your eyes'],
   modeL: [
     ['Usar modo claro', 'Use light mode'],

@@ -87,6 +87,7 @@ function fill(i) {
   text(i);
   diagram(PROJECTS[i]);
   $('#arth').textContent = slug(i) + '.ascii';
+  window.galeria && galeria(PROJECTS[i]);
 }
 function measure() {
   const e = $('#read');
